@@ -21,7 +21,7 @@ import numpy as np
 
 from .framework import parse_framework, PRIORITIES
 from .controls import CONTROL_QUERIES
-from .match import score_document
+from .match import score_document, score_document_rerank
 from .pdftext import chunk_pages, read_pages
 from .sources import identify, load_sources
 
@@ -67,17 +67,18 @@ def run(args) -> None:
             f.write(json.dumps(p.to_dict(), ensure_ascii=False) + "\n")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
 
-    from .embed import OnnxE5Embedder, SentenceTransformerEmbedder
-    emb = SentenceTransformerEmbedder() if args.backend == "st" else OnnxE5Embedder(args.model)
+    from .embed import OnnxBgeM3Embedder, OnnxE5Embedder, OnnxReranker, SentenceTransformerEmbedder
+    emb = {"st": lambda: SentenceTransformerEmbedder(), "e5": lambda: OnnxE5Embedder(args.model),
+           "bge-m3": lambda: OnnxBgeM3Embedder(args.model)}[args.backend]()
+    reranker = OnnxReranker(args.reranker) if args.reranker else None
     # Only national/local actions and targets are scored (see framework.py).
     items = [i for i in items if i.level != "global_regional"]
     # Query text = hand-written label + full item text (see docs/METHOD.md).
-    query_sets = {"en": (emb.encode([f"{i.short}. {i.text}" for i in items], "query"),
-                         emb.encode(CONTROL_QUERIES, "query"))}
+    texts = {"en": ([f"{i.short}. {i.text}" for i in items], list(CONTROL_QUERIES))}
     for lang in ("id", "th"):
         qs = json.loads((Path(__file__).parent / "queries" / f"{lang}.json").read_text(encoding="utf-8"))
-        query_sets[lang] = (emb.encode([qs["items"][i.id] for i in items], "query"),
-                            emb.encode(qs["controls"], "query"))
+        texts[lang] = ([qs["items"][i.id] for i in items], qs["controls"])
+    query_sets = {k: (emb.encode(q, "query"), emb.encode(c, "query")) for k, (q, c) in texts.items()}
     P = emb.encode([p.text for p in passages], "passage")
     doc_ids = np.array([p.doc_id for p in passages])
     np.savez_compressed(out / "embeddings.npz", P=P, doc_ids=doc_ids,
@@ -93,7 +94,12 @@ def run(args) -> None:
         lang = d["language"] if d["language"] in query_sets else "en"
         Q, C = query_sets[lang]
         local = np.flatnonzero(mask)
-        r = score_document(P[mask], Q, Q, C, k=args.k)
+        if reranker:
+            r = score_document_rerank(P[mask], [passages[i].text for i in local], Q, texts[lang][0],
+                                      C, texts[lang][1], reranker, k=args.k, n=args.rerank_n)
+            print(f"  reranked {d['id']} ({time.time()-t0:.0f}s)", flush=True)
+        else:
+            r = score_document(P[mask], Q, Q, C, k=args.k)
         scores[d["id"]] = {
             "query_language": lang,
             "null_mean": round(r["null_mean"], 5), "null_sd": round(r["null_sd"], 5),
@@ -102,7 +108,8 @@ def run(args) -> None:
                                       for q in range(r["idx"].shape[1])]}
                       for j, it in enumerate(items)},
         }
-    (out / "scores.json").write_text(json.dumps({"model": emb.name, "k": args.k, "scores": scores}))
+    model = emb.name + (f" + {reranker.name} (top {args.rerank_n})" if reranker else "")
+    (out / "scores.json").write_text(json.dumps({"model": model, "k": args.k, "reranked": bool(reranker), "scores": scores}))
     print("done")
 
 
@@ -112,7 +119,9 @@ def main(argv=None):
     r = sub.add_parser("run")
     r.add_argument("--pdfs", required=True)
     r.add_argument("--model", default="models/multilingual-e5-small")
-    r.add_argument("--backend", choices=["onnx", "st"], default="onnx")
+    r.add_argument("--backend", choices=["e5", "bge-m3", "st"], default="e5")
+    r.add_argument("--reranker", default=None, help="folder with bge-reranker-v2-m3 ONNX + tokenizer.json")
+    r.add_argument("--rerank-n", type=int, default=20, help="candidates per item passed to the reranker")
     r.add_argument("--sources", default="sources.yaml")
     r.add_argument("--out", default="data")
     r.add_argument("--k", type=int, default=3)

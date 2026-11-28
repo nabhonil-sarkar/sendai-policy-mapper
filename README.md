@@ -24,6 +24,17 @@ pytest
 
 With `pip install -e .[st]`, `--backend st` uses sentence-transformers instead of ONNX.
 
+The dashboard also uses a second run with bge-m3 (int8 ONNX, about 570 MB, from an ONNX export
+of `BAAI/bge-m3`) to flag items where the two models disagree:
+
+```bash
+python -m sendai_mapper.cli run --pdfs path/to/pdfs --backend bge-m3 --model models/bge-m3 --out data/bge-m3
+# optional cross-encoder reranking of the top 20 passages (did not help on the benchmark):
+python -m sendai_mapper.cli run --pdfs path/to/pdfs --backend bge-m3 --model models/bge-m3 \
+    --reranker models/bge-reranker-v2-m3 --rerank-n 20 --out data/bge-m3-reranker
+python scripts/benchmark.py score   # graded benchmark in bench/ (see docs/METHOD.md)
+```
+
 ## Layout
 
 ```
@@ -31,13 +42,16 @@ sources.yaml                 documents, URLs, fingerprints, countries without a 
 src/sendai_mapper/
   pdftext.py                 extraction, cleaning, passage chunking
   framework.py               Sendai PDF -> targets and actions (+ hand-written labels)
-  embed.py                   multilingual-e5 via onnxruntime or sentence-transformers
+  embed.py                   e5 / bge-m3 embedders and bge reranker via onnxruntime
+  commitment.py              cue-phrase tagging (experimental, negative result)
   match.py                   centred similarity, top-k score, control-query z-score
   controls.py, queries/      off-topic controls; Thai and Indonesian query sets
   cli.py                     pipeline
 scripts/
   build_dashboard_data.py    data/ -> dashboard/data.json
   keyword_check.py           keyword-anchored retrieval check
+  benchmark.py               pooled, graded retrieval benchmark (P@1, P@3, nDCG@3)
+bench/                       benchmark pairs, pooled runs, grades
 data/                        pipeline outputs; validation_sample.csv for manual coding
 dashboard/                   static dashboard
 ```

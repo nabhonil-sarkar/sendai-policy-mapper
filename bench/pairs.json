@@ -1,0 +1,162 @@
+[
+ {
+  "pair": "PHL_NDRRMP|P1-24i",
+  "doc": "PHL_NDRRMP",
+  "item": "P1-24i"
+ },
+ {
+  "pair": "PHL_NDRRMP|P3-30h",
+  "doc": "PHL_NDRRMP",
+  "item": "P3-30h"
+ },
+ {
+  "pair": "PHL_NDRRMP|P4-33o",
+  "doc": "PHL_NDRRMP",
+  "item": "P4-33o"
+ },
+ {
+  "pair": "PHL_NDRRMP|P4-33p",
+  "doc": "PHL_NDRRMP",
+  "item": "P4-33p"
+ },
+ {
+  "pair": "VNM_NDMP|P1-24g",
+  "doc": "VNM_NDMP",
+  "item": "P1-24g"
+ },
+ {
+  "pair": "VNM_NDMP|P2-27g",
+  "doc": "VNM_NDMP",
+  "item": "P2-27g"
+ },
+ {
+  "pair": "VNM_NDMP|P4-33d",
+  "doc": "VNM_NDMP",
+  "item": "P4-33d"
+ },
+ {
+  "pair": "VNM_NDMP|P4-33m",
+  "doc": "VNM_NDMP",
+  "item": "P4-33m"
+ },
+ {
+  "pair": "MYS_NDRRP|P4-33g",
+  "doc": "MYS_NDRRP",
+  "item": "P4-33g"
+ },
+ {
+  "pair": "MYS_NDRRP|P2-27i",
+  "doc": "MYS_NDRRP",
+  "item": "P2-27i"
+ },
+ {
+  "pair": "MYS_NDRRP|T-a",
+  "doc": "MYS_NDRRP",
+  "item": "T-a"
+ },
+ {
+  "pair": "MYS_NDRRP|P1-24d",
+  "doc": "MYS_NDRRP",
+  "item": "P1-24d"
+ },
+ {
+  "pair": "MMR_MAPDRR|P1-24h",
+  "doc": "MMR_MAPDRR",
+  "item": "P1-24h"
+ },
+ {
+  "pair": "MMR_MAPDRR|P3-30d",
+  "doc": "MMR_MAPDRR",
+  "item": "P3-30d"
+ },
+ {
+  "pair": "MMR_MAPDRR|P1-24f",
+  "doc": "MMR_MAPDRR",
+  "item": "P1-24f"
+ },
+ {
+  "pair": "MMR_MAPDRR|P4-33h",
+  "doc": "MMR_MAPDRR",
+  "item": "P4-33h"
+ },
+ {
+  "pair": "LAO_NSDRR|T-b",
+  "doc": "LAO_NSDRR",
+  "item": "T-b"
+ },
+ {
+  "pair": "LAO_NSDRR|P4-33m",
+  "doc": "LAO_NSDRR",
+  "item": "P4-33m"
+ },
+ {
+  "pair": "LAO_NSDRR|P3-30h",
+  "doc": "LAO_NSDRR",
+  "item": "P3-30h"
+ },
+ {
+  "pair": "LAO_NSDRR|P2-27e",
+  "doc": "LAO_NSDRR",
+  "item": "P2-27e"
+ },
+ {
+  "pair": "ASEAN_AADMER|P4-33a",
+  "doc": "ASEAN_AADMER",
+  "item": "P4-33a"
+ },
+ {
+  "pair": "ASEAN_AADMER|P2-27k",
+  "doc": "ASEAN_AADMER",
+  "item": "P2-27k"
+ },
+ {
+  "pair": "ASEAN_AADMER|P3-30l",
+  "doc": "ASEAN_AADMER",
+  "item": "P3-30l"
+ },
+ {
+  "pair": "ASEAN_AADMER|P3-30m",
+  "doc": "ASEAN_AADMER",
+  "item": "P3-30m"
+ },
+ {
+  "pair": "IDN_RENAS|P3-30i",
+  "doc": "IDN_RENAS",
+  "item": "P3-30i"
+ },
+ {
+  "pair": "IDN_RENAS|P1-24m",
+  "doc": "IDN_RENAS",
+  "item": "P1-24m"
+ },
+ {
+  "pair": "IDN_RENAS|P4-33a",
+  "doc": "IDN_RENAS",
+  "item": "P4-33a"
+ },
+ {
+  "pair": "IDN_RENAS|T-g",
+  "doc": "IDN_RENAS",
+  "item": "T-g"
+ },
+ {
+  "pair": "THA_NDPMP|P1-24c",
+  "doc": "THA_NDPMP",
+  "item": "P1-24c"
+ },
+ {
+  "pair": "THA_NDPMP|P1-24f",
+  "doc": "THA_NDPMP",
+  "item": "P1-24f"
+ },
+ {
+  "pair": "THA_NDPMP|P3-30n",
+  "doc": "THA_NDPMP",
+  "item": "P3-30n"
+ },
+ {
+  "pair": "THA_NDPMP|P1-24a",
+  "doc": "THA_NDPMP",
+  "item": "P1-24a"
+ }
+]

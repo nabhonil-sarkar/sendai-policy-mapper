@@ -108,14 +108,14 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 
 <section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap">
 <h2>How the scores are made, and their limits</h2>
-<p>Plans were split into passages of about 60 words. Each passage and each Sendai item was embedded with <span id="model"></span>. Thai and Indonesian plans were compared with Thai and Indonesian versions of the items. A passage's score for an item is its similarity to that item minus its average similarity to all 66 items. This stops generic disaster-management text from matching everything. A plan's evidence score is the mean of its 3 best passages, expressed as a z-score against 18 to 28 off-topic control queries written in the same policy register (tax, trade, sport). <b>Relative attention</b> ranks the 66 evidence scores within each plan into thirds, so it does not depend on language or document length.</p>
+<p>Plans were split into passages of about 60 words. Each passage and each Sendai item was embedded with two models, <span id="model"></span> and bge-m3. Thai and Indonesian plans were compared with Thai and Indonesian versions of the items. A passage's score for an item is its similarity to that item minus its average similarity to all 66 items. This stops generic disaster-management text from matching everything. A plan's evidence score is the mean of its 3 best passages, expressed as a z-score against 18 to 28 off-topic control queries written in the same policy register (tax, trade, sport). <b>Relative attention</b> ranks the 66 evidence scores within each plan, averages the two models' ranks, and splits the result into thirds. It therefore does not depend on language or document length. Faded cells are those where the two models, taken separately, put the item in different thirds. Evidence passages and z-scores come from e5-small.</p>
 <details><summary>Known limits</summary>
 <ul>
 <li>Embedding similarity finds text that is about an item. It cannot tell a commitment from a passing mention, and it cannot measure implementation, budgets or results.</li>
 <li>Relative attention is a ranking. Every plan has a "low" third, including strong plans.</li>
 <li>Evidence scores are not comparable across languages. Use the evidence lens to compare items within one plan.</li>
 <li>Outcome targets (for example, reducing economic loss) match background sections on past losses, so they rank high in most plans.</li>
-<li>A keyword check on 18 items in the English plans found a passage containing the item's keyword among the top 3 matches in 61% of cases. That is far above chance, but well short of manual coding.</li>
+<li>On a graded benchmark of 32 plan–item pairs (162 passages graded 0 to 2 by an LLM, not yet by a human), e5-small's best passage was relevant in 75% of pairs. bge-m3 reached 69%, and bge-m3 with a bge-reranker-v2-m3 cross-encoder reached 56%. None of these differences is significant at this sample size. The two models' within-plan rankings correlate at 0.54 to 0.79 (Spearman), which is why the dashboard uses both and fades cells where they disagree.</li>
 <li>Brunei Darussalam, Cambodia and Singapore have no public standalone national DRR plan that could be retrieved, so their columns are blank. Myanmar's plan dates from 2017 and Indonesia's operational plan covered 2020 to 2024.</li>
 </ul></details>
 <p class="note">Sources: <a id="fw" href="#">Sendai Framework for Disaster Risk Reduction 2015–2030</a> (UNDRR) and the national documents listed in each country profile. Generated <span id="gen"></span>. Code and data: sendai-policy-mapper.</p>
@@ -138,6 +138,7 @@ else fetch('data.json').then(r=>r.json()).then(boot).catch(()=>{$('matrix').inne
 
 function zcolor(z){const t=Math.max(0,Math.min(1,(z+1)/7));return `color-mix(in oklab, var(--z1) ${Math.round(t*100)}%, var(--z0))`}
 function cellColor(c){return lens==='rel'?REL[c.rel]:zcolor(c.z)}
+function cellOp(c){return lens==='rel'&&c.agree===false?'.42':'1'}
 function sec(it){return it.kind==='target'?'T':String(it.priority)}
 function nat(){return D.countries.filter(c=>!c.regional&&c.docs.length)}
 
@@ -153,9 +154,9 @@ function init(){
   drawMatrix(); legend(); blind(); profile();
 }
 function setLens(l){lens=l;$('lens-rel').setAttribute('aria-pressed',l==='rel');$('lens-z').setAttribute('aria-pressed',l==='z');legend();
-  for(const b of document.querySelectorAll('.cell[data-c]')){const c=D.cells[b.dataset.c][b.dataset.i];b.style.background=cellColor(c)}}
+  for(const b of document.querySelectorAll('.cell[data-c]')){const c=D.cells[b.dataset.c][b.dataset.i];b.style.background=cellColor(c);b.style.opacity=cellOp(c)}}
 function legend(){$('legend').innerHTML=lens==='rel'
-  ?['low','medium','high'].map(k=>`<span><i class="sw" style="background:${REL[k]}"></i>${RELNAME[k]} attention within the plan</span>`).join('')+'<span><i class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 5px)"></i>No plan</span>'
+  ?['low','medium','high'].map(k=>`<span><i class="sw" style="background:${REL[k]}"></i>${RELNAME[k]} attention within the plan</span>`).join('')+'<span><i class="sw" style="background:var(--lo);opacity:.42"></i>Faded: the two models disagree</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 5px)"></i>No plan</span>'
   :`<span><i class="sw" style="background:${zcolor(-1)}"></i>z ≤ −1</span><span><i class="sw" style="background:${zcolor(2.5)}"></i>z 2.5</span><span><i class="sw" style="background:${zcolor(6)}"></i>z ≥ 6, specific evidence</span>`}
 
 function drawMatrix(){
@@ -167,7 +168,7 @@ function drawMatrix(){
       h+=`<tr><td class="lab"><small>${esc(it.kind==='target'?'('+it.letter+')':it.para+'('+it.letter+')')}</small>${esc(it.short)}</td>`+cs.map(c=>{
         const v=D.cells[c.code]?.[it.id];
         if(!v)return `<td><span class="cell none" role="img" aria-label="${esc(c.name)}: no plan"></span></td>`;
-        return `<td><button class="cell" data-c="${esc(c.code)}" data-i="${esc(it.id)}" aria-pressed="false" style="background:${cellColor(v)}" aria-label="${esc(c.name)}, ${esc(it.short)}: ${RELNAME[v.rel]} attention, z ${v.z}"></button></td>`}).join('')+'</tr>';
+        return `<td><button class="cell" data-c="${esc(c.code)}" data-i="${esc(it.id)}" aria-pressed="false" style="background:${cellColor(v)};opacity:${cellOp(v)}" aria-label="${esc(c.name)}, ${esc(it.short)}: ${RELNAME[v.rel]} attention${v.agree===false?' (models disagree)':''}, z ${v.z}"></button></td>`}).join('')+'</tr>';
     }
   }
   $('matrix').innerHTML=h+'</tbody>';
@@ -179,14 +180,14 @@ function show(code,iid,btn){
   const c=D.countries.find(x=>x.code===code), it=D.items.find(x=>x.id===iid), v=D.cells[code][iid], d=docTitle(v.doc);
   $('panel').innerHTML=`<p class="meta">${esc(c.name)} · ${esc(it.kind==='target'?'Target ('+it.letter+')':'Priority '+it.priority+', paragraph '+it.para+'('+it.letter+')')}</p>
   <h3>${esc(it.short)}</h3><p style="font-size:15px">${esc(it.text)}</p>
-  <p><b>${RELNAME[v.rel]} attention</b>: rank ${Math.round(v.pct*65)+1} of 66 in this plan · evidence z ${esc(v.z)}</p>
+  <p><b>${RELNAME[v.rel]} attention</b>: rank ${Math.round(v.pct*65)+1} of 66 in this plan${v.pa!=null?` (e5-small rank ${Math.round(v.pa*65)+1}, bge-m3 rank ${Math.round(v.pb*65)+1}; ${v.agree?'both models agree on the level':'the models disagree on the level'})`:''} · evidence z ${esc(v.z)}</p>
   <p class="meta">Best-matching passages from <a href="${esc(d.url)}">${esc(d.title)}</a>${d.language&&d.language!=='en'?' (original language: '+esc(d.language)+')':''}</p>
   ${v.ev.map(e=>`<div class="ev">${esc(e.text)}<br><small>Page ${esc(e.page)} · specificity ${esc(e.s)}</small></div>`).join('')}`;
   if(window.matchMedia('(max-width:1000px)').matches)$('panel').scrollIntoView({block:'nearest'});
 }
 function blind(){
   const ns=nat(), rows=D.items.map(it=>({it,v:ns.map(c=>({c:c.code,p:D.cells[c.code][it.id].pct}))})).map(r=>({...r,m:r.v.reduce((a,x)=>a+x.p,0)/r.v.length})).sort((a,b)=>a.m-b.m).slice(0,8);
-  $('blind').innerHTML=rows.map(r=>`<div class="strip"><div><b style="font-weight:500">${esc(r.it.short)}</b><div class="note">mean rank ${Math.round(r.m*65)+1} of 66</div></div><div class="track">${r.v.map((x,i)=>`<span class="dot" style="left:${(x.p*100).toFixed(1)}%" title="${esc(x.c)}: rank ${Math.round(x.p*65)+1}"><b style="top:${i%2?18:-17}px">${esc(x.c)}</b></span>`).join('')}</div></div>`).join('');
+  $('blind').innerHTML=rows.map(r=>`<div class="strip"><div><b style="font-weight:500">${esc(r.it.short)}</b><div class="note">mean rank ${Math.round(r.m*65)+1} of 66 · both models low in ${ns.filter(c=>{const v=D.cells[c.code][r.it.id];return v.rel==='low'&&v.agree}).length} of ${ns.length} plans</div></div><div class="track">${r.v.map((x,i)=>`<span class="dot" style="left:${(x.p*100).toFixed(1)}%" title="${esc(x.c)}: rank ${Math.round(x.p*65)+1}"><b style="top:${i%2?18:-17}px">${esc(x.c)}</b></span>`).join('')}</div></div>`).join('');
 }
 function profile(){
   const code=$('country').value, c=D.countries.find(x=>x.code===code), row=D.cells[code];
@@ -194,7 +195,7 @@ function profile(){
   if(!row){$('bars').innerHTML='';$('low').innerHTML='';return}
   $('bars').innerHTML=SECTIONS.map(([k,name])=>{const its=D.items.filter(i=>sec(i)===k),n=its.length,cnt={low:0,medium:0,high:0};its.forEach(i=>cnt[row[i.id].rel]++);
     return `<div class="row"><span>${esc(name.split(' · ')[0])}<br><span class="note">${cnt.low} of ${n} low</span></span><div class="stack" role="img" aria-label="${cnt.low} low, ${cnt.medium} medium, ${cnt.high} high">${['low','medium','high'].filter(x=>cnt[x]).map(x=>`<i style="width:${100*cnt[x]/n}%;background:${REL[x]}"></i>`).join('')}</div></div>`}).join('');
-  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.z-b.v.z).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">z ${esc(v.z)}</span><br><span class="note">Closest passage, p.${esc(v.ev[0].page)}: ${esc(v.ev[0].text.slice(0,160))}…</span></li>`).join('');
+  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.pct-b.v.pct).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">rank ${Math.round(v.pct*65)+1} of 66${v.agree?'':' · models disagree'}</span><br><span class="note">Closest passage, p.${esc(v.ev[0].page)}: ${esc(v.ev[0].text.slice(0,160))}…</span></li>`).join('');
 }
 }
 </script>

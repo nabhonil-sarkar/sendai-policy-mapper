@@ -55,3 +55,25 @@ def level(z: float, z_addr: float = Z_ADDRESSED, z_part: float = Z_PARTIAL) -> s
     if z >= z_part:
         return "partial"
     return "gap"
+
+
+def score_document_rerank(P: np.ndarray, ptexts: list[str], Q: np.ndarray, qtexts: list[str],
+                          C: np.ndarray, ctexts: list[str], reranker, k: int = 3, n: int = 20) -> dict:
+    """Two-stage scoring: centred bi-encoder retrieves n candidates per query,
+    a cross-encoder re-scores them, and the top-k mean reranker probability is
+    the document score. Controls go through the same two stages for the null.
+    """
+    def stage(Qx, texts):
+        S = centred(Qx, P, Q)
+        cand, _ = topk(S, n)
+        pairs = [(texts[j], ptexts[c]) for j in range(len(texts)) for c in cand[j]]
+        prob = reranker.score(pairs).reshape(len(texts), -1)
+        order = np.argsort(-prob, axis=1)[:, :k]
+        return np.take_along_axis(cand, order, 1), np.take_along_axis(prob, order, 1)
+
+    idx, sims = stage(Q, qtexts)
+    _, csims = stage(C, ctexts)
+    score, null = sims.mean(1), csims.mean(1)
+    mu, sd = float(null.mean()), float(null.std(ddof=1))
+    return {"score": score, "z": (score - mu) / max(sd, 1e-6), "idx": idx, "sims": sims,
+            "null_mean": mu, "null_sd": sd}
