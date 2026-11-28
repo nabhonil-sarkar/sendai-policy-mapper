@@ -131,7 +131,10 @@ const REL={high:'var(--hi)',medium:'var(--md)',low:'var(--lo)'};
 const RELNAME={high:'High',medium:'Medium',low:'Low'};
 let D,lens='rel',sel=null;
 
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('matrix').innerHTML='<caption>Could not load data.json.</caption>'});
+function boot(d){D=d;try{init()}catch(e){$('matrix').innerHTML='<caption>Dashboard error: '+esc(e.message)+'</caption>'}}
+const inline=document.getElementById('data');
+if(inline&&inline.textContent.trim())boot(JSON.parse(inline.textContent));
+else fetch('data.json').then(r=>r.json()).then(boot).catch(()=>{$('matrix').innerHTML='<caption>Could not load data.json.</caption>'});
 
 function zcolor(z){const t=Math.max(0,Math.min(1,(z+1)/7));return `color-mix(in oklab, var(--z1) ${Math.round(t*100)}%, var(--z0))`}
 function cellColor(c){return lens==='rel'?REL[c.rel]:zcolor(c.z)}
