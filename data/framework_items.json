@@ -1,0 +1,982 @@
+[
+  {
+    "id": "T-a",
+    "kind": "target",
+    "priority": null,
+    "level": "target",
+    "para": 18,
+    "letter": "a",
+    "text": "Substantially reduce global disaster mortality by 2030, aiming to lower the average per 100,000 global mortality rate in the decade 2020–2030 compared to the period 2005– 2015",
+    "short": "Reduce disaster mortality"
+  },
+  {
+    "id": "T-b",
+    "kind": "target",
+    "priority": null,
+    "level": "target",
+    "para": 18,
+    "letter": "b",
+    "text": "Substantially reduce the number of affected people globally by 2030, aiming to lower the average global figure per 100,000 in the decade 2020–2030 compared to the period 2005–2015",
+    "short": "Reduce number of affected people"
+  },
+  {
+    "id": "T-c",
+    "kind": "target",
+    "priority": null,
+    "level": "target",
+    "para": 18,
+    "letter": "c",
+    "text": "Reduce direct disaster economic loss in relation to global gross domestic product (GDP) by 2030",
+    "short": "Reduce direct economic loss"
+  },
+  {
+    "id": "T-d",
+    "kind": "target",
+    "priority": null,
+    "level": "target",
+    "para": 18,
+    "letter": "d",
+    "text": "Substantially reduce disaster damage to critical infrastructure and disruption of basic services, among them health and educational facilities, including through developing their resilience by 2030",
+    "short": "Reduce damage to critical infrastructure and basic services"
+  },
+  {
+    "id": "T-e",
+    "kind": "target",
+    "priority": null,
+    "level": "target",
+    "para": 18,
+    "letter": "e",
+    "text": "Substantially increase the number of countries with national and local disaster risk reduction strategies by 2020",
+    "short": "More countries with national and local DRR strategies by 2020"
+  },
+  {
+    "id": "T-f",
+    "kind": "target",
+    "priority": null,
+    "level": "target",
+    "para": 18,
+    "letter": "f",
+    "text": "Substantially enhance international cooperation to developing countries through adequate and sustainable support to complement their national actions for implementation of the present Framework by 2030",
+    "short": "Enhance international cooperation with developing countries"
+  },
+  {
+    "id": "T-g",
+    "kind": "target",
+    "priority": null,
+    "level": "target",
+    "para": 18,
+    "letter": "g",
+    "text": "Substantially increase the availability of and access to multi-hazard early warning systems and disaster risk information and assessments to people by 2030",
+    "short": "Increase availability of multi-hazard early warning and risk information"
+  },
+  {
+    "id": "P1-24a",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "a",
+    "text": "To promote the collection, analysis, management and use of relevant data and practical information and ensure its dissemination, taking into account the needs of different categories of users, as appropriate",
+    "short": "Collect, manage and disseminate risk data"
+  },
+  {
+    "id": "P1-24b",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "b",
+    "text": "To encourage the use of and strengthening of baselines and periodically assess disaster risks, vulnerability, capacity, exposure, hazard characteristics and their possible sequential effects at the relevant social and spatial scale on ecosystems, in line with national circumstances",
+    "short": "Baselines and periodic risk assessment"
+  },
+  {
+    "id": "P1-24c",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "c",
+    "text": "To develop, periodically update and disseminate, as appropriate, location-based disaster risk information, including risk maps, to decision makers, the general public and communities at risk of exposure to disaster in an appropriate format by using, as applicable, geospatial information technology",
+    "short": "Risk maps and location-based risk information"
+  },
+  {
+    "id": "P1-24d",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "d",
+    "text": "To systematically evaluate, record, share and publicly account for disaster losses and understand the economic, social, health, education, environmental and cultural heritage impacts, as appropriate, in the context of event-specific hazard-exposure and vulnerability information",
+    "short": "Record and account for disaster losses"
+  },
+  {
+    "id": "P1-24e",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "e",
+    "text": "To make non-sensitive hazard-exposure, vulnerability, risk, disaster and loss-disaggregated information freely available and accessible, as appropriate",
+    "short": "Open access to risk and loss data"
+  },
+  {
+    "id": "P1-24f",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "f",
+    "text": "To promote real time access to reliable data, make use of space and in situ information, including geographic information systems (GIS), and use information and communications technology innovations to enhance measurement tools and the collection, analysis and dissemination of data",
+    "short": "Real-time data, GIS, space and ICT"
+  },
+  {
+    "id": "P1-24g",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "g",
+    "text": "To build the knowledge of government officials at all levels, civil society, communities and volunteers, as well as the private sector, through sharing experiences, lessons learned, good practices and training and education on disaster risk reduction, including the use of existing training and education mechanisms and peer learning",
+    "short": "Train officials, communities and volunteers"
+  },
+  {
+    "id": "P1-24h",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "h",
+    "text": "To promote and improve dialogue and cooperation among scientific and technological communities, other relevant stakeholders and policymakers in order to facilitate a sciencepolicy interface for effective decision-making in disaster risk management",
+    "short": "Science-policy interface"
+  },
+  {
+    "id": "P1-24i",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "i",
+    "text": "To ensure the use of traditional, indigenous and local knowledge and practices, as appropriate, to complement scientific knowledge in disaster risk assessment and the development and implementation of policies, strategies, plans and programmes of specific sectors, with a cross-sectoral approach, which should be tailored to localities and to the context",
+    "short": "Traditional, indigenous and local knowledge"
+  },
+  {
+    "id": "P1-24j",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "j",
+    "text": "To strengthen technical and scientific capacity to capitalize on and consolidate existing knowledge and to develop and apply methodologies and models to assess disaster risks, vulnerabilities and exposure to all hazards",
+    "short": "Technical and scientific capacity, risk models"
+  },
+  {
+    "id": "P1-24k",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "k",
+    "text": "To promote investments in innovation and technology development in long-term, multihazard and solution-driven research in disaster risk management to address gaps, obstacles, interdependencies and social, economic, educational and environmental challenges and disaster risks",
+    "short": "Research and innovation investment"
+  },
+  {
+    "id": "P1-24l",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "l",
+    "text": "To promote the incorporation of disaster risk knowledge, including disaster prevention, mitigation, preparedness, response, recovery and rehabilitation, in formal and non-formal education, as well as in civic education at all levels, as well as in professional education and training",
+    "short": "DRR in formal and non-formal education"
+  },
+  {
+    "id": "P1-24m",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "m",
+    "text": "To promote national strategies to strengthen public education and awareness in disaster risk reduction, including disaster risk information and knowledge, through campaigns, social media and community mobilization, taking into account specific audiences and their needs",
+    "short": "Public awareness campaigns"
+  },
+  {
+    "id": "P1-24n",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "n",
+    "text": "To apply risk information in all its dimensions of vulnerability, capacity and exposure of persons, communities, countries and assets, as well as hazard characteristics, to develop and implement disaster risk reduction policies",
+    "short": "Apply risk information in DRR policy"
+  },
+  {
+    "id": "P1-24o",
+    "kind": "action",
+    "priority": 1,
+    "level": "national_local",
+    "para": 24,
+    "letter": "o",
+    "text": "To enhance collaboration among people at the local level to disseminate disaster risk information through the involvement of community-based organizations and nongovernmental organizations.",
+    "short": "Community-level risk communication"
+  },
+  {
+    "id": "P1-25a",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "a",
+    "text": "To enhance the development and dissemination of science-based methodologies and tools to record and share disaster losses and relevant disaggregated data and statistics, as well as to strengthen disaster risk modelling, assessment, mapping, monitoring and multihazard early warning systems",
+    "short": "Enhance the development and dissemination of science-based methodologies and…"
+  },
+  {
+    "id": "P1-25b",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "b",
+    "text": "To promote the conduct of comprehensive surveys on multi-hazard disaster risks and the development of regional disaster risk assessments and maps, including climate change scenarios",
+    "short": "Promote the conduct of comprehensive surveys on multi-hazard disaster…"
+  },
+  {
+    "id": "P1-25c",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "c",
+    "text": "To promote and enhance, through international cooperation, including technology transfer, access to and the sharing and use of non-sensitive data and information, as appropriate, communications and geospatial and space-based technologies and related services; maintain and strengthen in situ and remotely-sensed earth and climate observations; and strengthen the utilization of media, including social media, traditional media, big data and mobile phone networks, to support national measures for successful disaster risk communication, as appropriate and in accordance with national laws",
+    "short": "Promote and enhance, through international cooperation, including technology transfer,…"
+  },
+  {
+    "id": "P1-25d",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "d",
+    "text": "To promote common efforts in partnership with the scientific and technological community, academia and the private sector to establish, disseminate and share good practices internationally",
+    "short": "Promote common efforts in partnership with the scientific and…"
+  },
+  {
+    "id": "P1-25e",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "e",
+    "text": "To support the development of local, national, regional and global user-friendly systems and services for the exchange of information on good practices, cost-effective and easy-to-use disaster risk reduction technologies and lessons learned on policies, plans and measures for disaster risk reduction",
+    "short": "Support the development of local, national, regional and global…"
+  },
+  {
+    "id": "P1-25f",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "f",
+    "text": "To develop effective global and regional campaigns as instruments for public awareness and education, building on the existing ones (for example, the “One million safe schools and hospitals” initiative; the “Making Cities Resilient: My city is getting ready” campaign; the United Nations Sasakawa Award for Disaster Risk Reduction; and the annual United Nations International Day for Disaster Reduction), to promote a culture of disaster prevention, resilience and responsible citizenship, generate understanding of disaster risk, support mutual learning and share experiences; and encourage public and private stakeholders to actively engage in such initiatives and to develop new ones at the local, national, regional and global levels",
+    "short": "Develop effective global and regional campaigns as instruments for…"
+  },
+  {
+    "id": "P1-25g",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "g",
+    "text": "To enhance the scientific and technical work on disaster risk reduction and its mobilization through the coordination of existing networks and scientific research institutions at all levels and in all regions, with the support of the United Nations Office for Disaster Risk Reduction Scientific and Technical Advisory Group, in order to strengthen the evidencebase in support of the implementation of the present Framework; promote scientific research on disaster risk patterns, causes and effects; disseminate risk information with the best use of geospatial information technology; provide guidance on methodologies and standards for risk assessments, disaster risk modelling and the use of data; identify research and technology gaps and set recommendations for research priority areas in disaster risk reduction; promote and support the availability and application of science and technology to decision-making; contribute to the update of the publication entitled “2009 UNISDR Terminology on Disaster Risk Reduction”; use post-disaster reviews as opportunities to enhance learning and public policy; and disseminate studies",
+    "short": "Enhance the scientific and technical work on disaster risk…"
+  },
+  {
+    "id": "P1-25h",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "h",
+    "text": "To encourage the availability of copyrighted and patented materials, including through negotiated concessions, as appropriate",
+    "short": "Encourage the availability of copyrighted and patented materials, including…"
+  },
+  {
+    "id": "P1-25i",
+    "kind": "action",
+    "priority": 1,
+    "level": "global_regional",
+    "para": 25,
+    "letter": "i",
+    "text": "To enhance access to and support for innovation and technology, as well as in long-term, multi-hazard and solution-driven research and development in the field of disaster risk management.",
+    "short": "Enhance access to and support for innovation and technology,…"
+  },
+  {
+    "id": "P2-27a",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "a",
+    "text": "To mainstream and integrate disaster risk reduction within and across all sectors and review and promote the coherence and further development, as appropriate, of national and local frameworks of laws, regulations and public policies, which, by defining roles and responsibilities, guide the public and private sectors in: (i) addressing disaster risk in publically owned, managed or regulated services and infrastructures; (ii) promoting and providing incentives, as relevant, for actions by persons, households, communities and businesses; (iii) enhancing relevant mechanisms and initiatives for disaster risk transparency, which may include financial incentives, public awareness-raising and training initiatives, reporting requirements and legal and administrative measures; and (iv) putting in place coordination and organizational structures",
+    "short": "Mainstream DRR across sectors and laws"
+  },
+  {
+    "id": "P2-27b",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "b",
+    "text": "To adopt and implement national and local disaster risk reduction strategies and plans, across different timescales, with targets, indicators and time frames, aimed at preventing the creation of risk, the reduction of existing risk and the strengthening of economic, social, health and environmental resilience",
+    "short": "National and local DRR strategies with targets"
+  },
+  {
+    "id": "P2-27c",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "c",
+    "text": "To carry out an assessment of the technical, financial and administrative disaster risk management capacity to deal with the identified risks at the local and national levels",
+    "short": "Assess DRM capacity"
+  },
+  {
+    "id": "P2-27d",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "d",
+    "text": "To encourage the establishment of necessary mechanisms and incentives to ensure high levels of compliance with the existing safety-enhancing provisions of sectoral laws and regulations, including those addressing land use and urban planning, building codes, environmental and resource management and health and safety standards, and update them, where needed, to ensure an adequate focus on disaster risk management",
+    "short": "Compliance with safety laws, land use, building"
+  },
+  {
+    "id": "P2-27e",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "e",
+    "text": "To develop and strengthen, as appropriate, mechanisms to follow up, periodically assess and publicly report on progress on national and local plans; and promote public scrutiny and encourage institutional debates, including by parliamentarians and other relevant officials, on progress reports of local and national plans for disaster risk reduction",
+    "short": "Monitor and publicly report on plans"
+  },
+  {
+    "id": "P2-27f",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "f",
+    "text": "To assign, as appropriate, clear roles and tasks to community representatives within disaster risk management institutions and processes and decision-making through relevant legal frameworks, and undertake comprehensive public and community consultations during the development of such laws and regulations to support their implementation",
+    "short": "Community roles in DRM institutions"
+  },
+  {
+    "id": "P2-27g",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "g",
+    "text": "To establish and strengthen government coordination forums composed of relevant stakeholders at the national and local levels, such as national and local platforms for disaster risk reduction, and a designated national focal point for implementing the Sendai Framework for Disaster Risk Reduction 2015–2030. It is necessary for such mechanisms to have a strong foundation in national institutional frameworks with clearly assigned responsibilities and authority to, inter alia, identify sectoral and multisectoral disaster risk, build awareness and knowledge of disaster risk through sharing and dissemination of non-sensitive disaster risk information and data, contribute to and coordinate reports on local and national disaster risk, coordinate public awareness campaigns on disaster risk, facilitate and support local multisectoral cooperation (e.g. among local governments) and contribute to the determination of and reporting on national and local disaster risk management plans and all policies relevant for disaster risk management. These responsibilities should be established through laws, regulations, standards and procedures",
+    "short": "National and local DRR platforms, focal point"
+  },
+  {
+    "id": "P2-27h",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "h",
+    "text": "To empower local authorities, as appropriate, through regulatory and financial means to work and coordinate with civil society, communities and indigenous peoples and migrants in disaster risk management at the local level",
+    "short": "Empower local authorities"
+  },
+  {
+    "id": "P2-27i",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "i",
+    "text": "To encourage parliamentarians to support the implementation of disaster risk reduction by developing new or amending relevant legislation and setting budget allocations",
+    "short": "Parliamentarians, legislation and budgets"
+  },
+  {
+    "id": "P2-27j",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "j",
+    "text": "To promote the development of quality standards, such as certifications and awards for disaster risk management, with the participation of the private sector, civil society, professional associations, scientific organizations and the United Nations",
+    "short": "Quality standards and certification"
+  },
+  {
+    "id": "P2-27k",
+    "kind": "action",
+    "priority": 2,
+    "level": "national_local",
+    "para": 27,
+    "letter": "k",
+    "text": "To formulate public policies, where applicable, aimed at addressing the issues of prevention or relocation, where possible, of human settlements in disaster risk-prone zones, subject to national law and legal systems.",
+    "short": "Settlements in risk-prone zones, relocation"
+  },
+  {
+    "id": "P2-28a",
+    "kind": "action",
+    "priority": 2,
+    "level": "global_regional",
+    "para": 28,
+    "letter": "a",
+    "text": "To guide action at the regional level through agreed regional and subregional strategies and mechanisms for cooperation for disaster risk reduction, as appropriate, in the light of the present Framework, in order to foster more efficient planning, create common information systems and exchange good practices and programmes for cooperation and capacity development, in particular to address common and transboundary disaster risks",
+    "short": "Guide action at the regional level through agreed regional…"
+  },
+  {
+    "id": "P2-28b",
+    "kind": "action",
+    "priority": 2,
+    "level": "global_regional",
+    "para": 28,
+    "letter": "b",
+    "text": "To foster collaboration across global and regional mechanisms and institutions for the implementation and coherence of instruments and tools relevant to disaster risk reduction, such as for climate change, biodiversity, sustainable development, poverty eradication, environment, agriculture, health, food and nutrition and others, as appropriate",
+    "short": "Foster collaboration across global and regional mechanisms and institutions…"
+  },
+  {
+    "id": "P2-28c",
+    "kind": "action",
+    "priority": 2,
+    "level": "global_regional",
+    "para": 28,
+    "letter": "c",
+    "text": "To actively engage in the Global Platform for Disaster Risk Reduction, the regional and subregional platforms for disaster risk reduction and the thematic platforms in order to forge partnerships, periodically assess progress on implementation and share practice and knowledge on disaster risk-informed policies, programmes and investments, including on development and climate issues, as appropriate, as well as to promote the integration of disaster risk management in other relevant sectors. Regional intergovernmental organizations should play an important role in the regional platforms for disaster risk reduction",
+    "short": "Actively engage in the Global Platform for Disaster Risk…"
+  },
+  {
+    "id": "P2-28d",
+    "kind": "action",
+    "priority": 2,
+    "level": "global_regional",
+    "para": 28,
+    "letter": "d",
+    "text": "To promote transboundary cooperation to enable policy and planning for the implementation of ecosystem-based approaches with regard to shared resources, such as within river basins and along coastlines, to build resilience and reduce disaster risk, including epidemic and displacement risk",
+    "short": "Promote transboundary cooperation to enable policy and planning for…"
+  },
+  {
+    "id": "P2-28e",
+    "kind": "action",
+    "priority": 2,
+    "level": "global_regional",
+    "para": 28,
+    "letter": "e",
+    "text": "To promote mutual learning and exchange of good practices and information through, inter alia, voluntary and self-initiated peer reviews among interested States",
+    "short": "Promote mutual learning and exchange of good practices and…"
+  },
+  {
+    "id": "P2-28f",
+    "kind": "action",
+    "priority": 2,
+    "level": "global_regional",
+    "para": 28,
+    "letter": "f",
+    "text": "To promote the strengthening of, as appropriate, international voluntary mechanisms for monitoring and assessment of disaster risks, including relevant data and information, benefiting from the experience of the Hyogo Framework for Action Monitor. Such mechanisms may promote the exchange of non-sensitive information on disaster risks to the relevant national Government bodies and stakeholders in the interest of sustainable social and economic development.",
+    "short": "Promote the strengthening of, as appropriate, international voluntary mechanisms…"
+  },
+  {
+    "id": "P3-30a",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "a",
+    "text": "To allocate the necessary resources, including finance and logistics, as appropriate, at all levels of administration for the development and the implementation of disaster risk reduction strategies, policies, plans, laws and regulations in all relevant sectors",
+    "short": "Allocate finance and resources for DRR"
+  },
+  {
+    "id": "P3-30b",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "b",
+    "text": "To promote mechanisms for disaster risk transfer and insurance, risk-sharing and retention and financial protection, as appropriate, for both public and private investment in order to reduce the financial impact of disasters on Governments and societies, in urban and rural areas",
+    "short": "Risk transfer, insurance, financial protection"
+  },
+  {
+    "id": "P3-30c",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "c",
+    "text": "To strengthen, as appropriate, disaster-resilient public and private investments, particularly through structural, non-structural and functional disaster risk prevention and reduction measures in critical facilities, in particular schools and hospitals and physical infrastructures; building better from the start to withstand hazards through proper design and construction, including the use of the principles of universal design and the standardization of building materials; retrofitting and rebuilding; nurturing a culture of maintenance; and taking into account economic, social, structural, technological and environmental impact assessments",
+    "short": "Resilient investment, schools and hospitals"
+  },
+  {
+    "id": "P3-30d",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "d",
+    "text": "To protect or support the protection of cultural and collecting institutions and other sites of historical, cultural heritage and religious interest",
+    "short": "Protect cultural heritage"
+  },
+  {
+    "id": "P3-30e",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "e",
+    "text": "To promote the disaster risk resilience of workplaces through structural and non-structural measures",
+    "short": "Resilient workplaces"
+  },
+  {
+    "id": "P3-30f",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "f",
+    "text": "To promote the mainstreaming of disaster risk assessments into land-use policy development and implementation, including urban planning, land degradation assessments and informal and non-permanent housing, and the use of guidelines and follow-up tools informed by anticipated demographic and environmental changes",
+    "short": "Risk in land-use and urban planning"
+  },
+  {
+    "id": "P3-30g",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "g",
+    "text": "To promote the mainstreaming of disaster risk assessment, mapping and management into rural development planning and management of, inter alia, mountains, rivers, coastal flood plain areas, drylands, wetlands and all other areas prone to droughts and flooding, including through the identification of areas that are safe for human settlement, and at the same time preserving ecosystem functions that help to reduce risks",
+    "short": "Risk in rural, river and coastal planning"
+  },
+  {
+    "id": "P3-30h",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "h",
+    "text": "To encourage the revision of existing or the development of new building codes and standards and rehabilitation and reconstruction practices at the national or local levels, as appropriate, with the aim of making them more applicable within the local context, particularly in informal and marginal human settlements, and reinforce the capacity to implement, survey and enforce such codes through an appropriate approach, with a view to fostering disaster-resistant structures",
+    "short": "Building codes and standards"
+  },
+  {
+    "id": "P3-30i",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "i",
+    "text": "To enhance the resilience of national health systems, including by integrating disaster risk management into primary, secondary and tertiary health care, especially at the local level; developing the capacity of health workers in understanding disaster risk and applying and implementing disaster risk reduction approaches in health work; promoting and enhancing the training capacities in the field of disaster medicine; and supporting and training community health groups in disaster risk reduction approaches in health programmes, in collaboration with other sectors, as well as in the implementation of the International Health Regulations (2005) of the World Health Organization",
+    "short": "Resilient health systems"
+  },
+  {
+    "id": "P3-30j",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "j",
+    "text": "To strengthen the design and implementation of inclusive policies and social safety-net mechanisms, including through community involvement, integrated with livelihood enhancement programmes, and access to basic health-care services, including maternal, newborn and child health, sexual and reproductive health, food security and nutrition, housing and education, towards the eradication of poverty, to find durable solutions in the post-disaster phase and to empower and assist people disproportionately affected by disasters",
+    "short": "Inclusive policies and social safety nets"
+  },
+  {
+    "id": "P3-30k",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "k",
+    "text": "People with life-threatening and chronic disease, due to their particular needs, should be included in the design of policies and plans to manage their risks before, during and after disasters, including having access to life-saving services",
+    "short": "People with chronic disease"
+  },
+  {
+    "id": "P3-30l",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "l",
+    "text": "To encourage the adoption of policies and programmes addressing disaster-induced human mobility to strengthen the resilience of affected people and that of host communities, in accordance with national laws and circumstances",
+    "short": "Disaster-induced human mobility"
+  },
+  {
+    "id": "P3-30m",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "m",
+    "text": "To promote, as appropriate, the integration of disaster risk reduction considerations and measures in financial and fiscal instruments",
+    "short": "DRR in financial and fiscal instruments"
+  },
+  {
+    "id": "P3-30n",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "n",
+    "text": "To strengthen the sustainable use and management of ecosystems and implement integrated environmental and natural resource management approaches that incorporate disaster risk reduction",
+    "short": "Ecosystem-based DRR"
+  },
+  {
+    "id": "P3-30o",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "o",
+    "text": "To increase business resilience and protection of livelihoods and productive assets throughout the supply chains, ensure continuity of services and integrate disaster risk management into business models and practices",
+    "short": "Business resilience and supply chains"
+  },
+  {
+    "id": "P3-30p",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "p",
+    "text": "To strengthen the protection of livelihoods and productive assets, including livestock, working animals, tools and seeds",
+    "short": "Protect livelihoods, livestock and seeds"
+  },
+  {
+    "id": "P3-30q",
+    "kind": "action",
+    "priority": 3,
+    "level": "national_local",
+    "para": 30,
+    "letter": "q",
+    "text": "To promote and integrate disaster risk management approaches throughout the tourism industry, given the often heavy reliance on tourism as a key economic driver.",
+    "short": "DRM in tourism"
+  },
+  {
+    "id": "P3-31a",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "a",
+    "text": "To promote coherence across systems, sectors and organizations related to sustainable development and to disaster risk reduction in their policies, plans, programmes and processes",
+    "short": "Promote coherence across systems, sectors and organizations related to…"
+  },
+  {
+    "id": "P3-31b",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "b",
+    "text": "To promote the development and strengthening of disaster risk transfer and sharing mechanisms and instruments in close cooperation with partners in the international community, business, international financial institutions and other relevant stakeholders",
+    "short": "Promote the development and strengthening of disaster risk transfer…"
+  },
+  {
+    "id": "P3-31c",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "c",
+    "text": "To promote cooperation between academic, scientific and research entities and networks and the private sector to develop new products and services to help to reduce disaster risk, in particular those that would assist developing countries and their specific challenges",
+    "short": "Promote cooperation between academic, scientific and research entities and…"
+  },
+  {
+    "id": "P3-31d",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "d",
+    "text": "To encourage the coordination between global and regional financial institutions with a view to assessing and anticipating the potential economic and social impacts of disasters",
+    "short": "Encourage the coordination between global and regional financial institutions…"
+  },
+  {
+    "id": "P3-31e",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "e",
+    "text": "To enhance cooperation between health authorities and other relevant stakeholders to strengthen country capacity for disaster risk management for health, the implementation of the International Health Regulations (2005) and the building of resilient health systems",
+    "short": "Enhance cooperation between health authorities and other relevant stakeholders…"
+  },
+  {
+    "id": "P3-31f",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "f",
+    "text": "To strengthen and promote collaboration and capacity-building for the protection of productive assets, including livestock, working animals, tools and seeds",
+    "short": "Strengthen and promote collaboration and capacity-building for the protection…"
+  },
+  {
+    "id": "P3-31g",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "g",
+    "text": "To promote and support the development of social safety nets as disaster risk reduction measures linked to and integrated with livelihood enhancement programmes in order to ensure resilience to shocks at the household and community levels",
+    "short": "Promote and support the development of social safety nets…"
+  },
+  {
+    "id": "P3-31h",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "h",
+    "text": "To strengthen and broaden international efforts aimed at eradicating hunger and poverty through disaster risk reduction",
+    "short": "Strengthen and broaden international efforts aimed at eradicating hunger…"
+  },
+  {
+    "id": "P3-31i",
+    "kind": "action",
+    "priority": 3,
+    "level": "global_regional",
+    "para": 31,
+    "letter": "i",
+    "text": "To promote and support collaboration among relevant public and private stakeholders to enhance the resilience of business to disasters.",
+    "short": "Promote and support collaboration among relevant public and private…"
+  },
+  {
+    "id": "P4-33a",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "a",
+    "text": "To prepare or review and periodically update disaster preparedness and contingency policies, plans and programmes with the involvement of the relevant institutions, considering climate change scenarios and their impact on disaster risk, and facilitating, as appropriate, the participation of all sectors and relevant stakeholders",
+    "short": "Preparedness and contingency plans"
+  },
+  {
+    "id": "P4-33b",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "b",
+    "text": "To invest in, develop, maintain and strengthen people-centred multi-hazard, multisectoral forecasting and early warning systems, disaster risk and emergency communications mechanisms, social technologies and hazard-monitoring telecommunications systems; develop such systems through a participatory process; tailor them to the needs of users, including social and cultural requirements, in particular gender; promote the application of simple and low-cost early warning equipment and facilities; and broaden release channels for natural disaster early warning information",
+    "short": "Multi-hazard early warning systems"
+  },
+  {
+    "id": "P4-33c",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "c",
+    "text": "To promote the resilience of new and existing critical infrastructure, including water, transportation and telecommunications infrastructure, educational facilities, hospitals and other health facilities, to ensure that they remain safe, effective and operational during and after disasters in order to provide live-saving and essential services",
+    "short": "Resilient critical infrastructure"
+  },
+  {
+    "id": "P4-33d",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "d",
+    "text": "To establish community centres for the promotion of public awareness and the stockpiling of necessary materials to implement rescue and relief activities",
+    "short": "Community centres and stockpiles"
+  },
+  {
+    "id": "P4-33e",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "e",
+    "text": "To adopt public policies and actions that support the role of public service workers to establish or strengthen coordination and funding mechanisms and procedures for relief assistance and plan and prepare for post-disaster recovery and reconstruction",
+    "short": "Relief coordination and funding"
+  },
+  {
+    "id": "P4-33f",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "f",
+    "text": "To train the existing workforce and voluntary workers in disaster response and strengthen technical and logistical capacities to ensure better response in emergencies",
+    "short": "Train response workforce and volunteers"
+  },
+  {
+    "id": "P4-33g",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "g",
+    "text": "To ensure the continuity of operations and planning, including social and economic recovery, and the provision of basic services in the post-disaster phase",
+    "short": "Continuity of operations and basic services"
+  },
+  {
+    "id": "P4-33h",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "h",
+    "text": "To promote regular disaster preparedness, response and recovery exercises, including evacuation drills, training and the establishment of area-based support systems, with a view to ensuring rapid and effective response to disasters and related displacement, including access to safe shelter, essential food and non-food relief supplies, as appropriate to local needs",
+    "short": "Drills, exercises and evacuation"
+  },
+  {
+    "id": "P4-33i",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "i",
+    "text": "To promote the cooperation of diverse institutions, multiple authorities and related stakeholders at all levels, including affected communities and business, in view of the complex and costly nature of post-disaster reconstruction, under the coordination of national authorities",
+    "short": "Multi-stakeholder post-disaster cooperation"
+  },
+  {
+    "id": "P4-33j",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "j",
+    "text": "To promote the incorporation of disaster risk management into post-disaster recovery and rehabilitation processes, facilitate the link between relief, rehabilitation and development, use opportunities during the recovery phase to develop capacities that reduce disaster risk in the short, medium and long term, including through the development of measures such as land-use planning, structural standards improvement and the sharing of expertise, knowledge, post-disaster reviews and lessons learned and integrate post-disaster reconstruction into the economic and social sustainable development of affected areas. This should also apply to temporary settlements for persons displaced by disasters",
+    "short": "Build Back Better in recovery"
+  },
+  {
+    "id": "P4-33k",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "k",
+    "text": "To develop guidance for preparedness for disaster reconstruction, such as on land-use planning and structural standards improvement, including by learning from the recovery and reconstruction programmes over the decade since the adoption of the Hyogo Framework for Action, and exchanging experiences, knowledge and lessons learned",
+    "short": "Reconstruction guidance"
+  },
+  {
+    "id": "P4-33l",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "l",
+    "text": "To consider the relocation of public facilities and infrastructures to areas outside the risk range, wherever possible, in the post-disaster reconstruction process, in consultation with the people concerned, as appropriate",
+    "short": "Relocate public facilities out of risk"
+  },
+  {
+    "id": "P4-33m",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "m",
+    "text": "To strengthen the capacity of local authorities to evacuate persons living in disaster-prone areas",
+    "short": "Local evacuation capacity"
+  },
+  {
+    "id": "P4-33n",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "n",
+    "text": "To establish a mechanism of case registry and a database of mortality caused by disaster in order to improve the prevention of morbidity and mortality",
+    "short": "Disaster mortality registry"
+  },
+  {
+    "id": "P4-33o",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "o",
+    "text": "To enhance recovery schemes to provide psychosocial support and mental health services for all people in need",
+    "short": "Psychosocial and mental health support"
+  },
+  {
+    "id": "P4-33p",
+    "kind": "action",
+    "priority": 4,
+    "level": "national_local",
+    "para": 33,
+    "letter": "p",
+    "text": "To review and strengthen, as appropriate, national laws and procedures on international cooperation, based on the Guidelines for the Domestic Facilitation and Regulation of International Disaster Relief and Initial Recovery Assistance.",
+    "short": "Laws on international relief (IDRL)"
+  },
+  {
+    "id": "P4-34a",
+    "kind": "action",
+    "priority": 4,
+    "level": "global_regional",
+    "para": 34,
+    "letter": "a",
+    "text": "To develop and strengthen, as appropriate, coordinated regional approaches and operational mechanisms to prepare for and ensure rapid and effective disaster response in situations that exceed national coping capacities",
+    "short": "Develop and strengthen, as appropriate, coordinated regional approaches and…"
+  },
+  {
+    "id": "P4-34b",
+    "kind": "action",
+    "priority": 4,
+    "level": "global_regional",
+    "para": 34,
+    "letter": "b",
+    "text": "To promote the further development and dissemination of instruments, such as standards, codes, operational guides and other guidance instruments, to support coordinated action in disaster preparedness and response and facilitate information sharing on lessons learned and best practices for policy practice and post-disaster reconstruction programmes",
+    "short": "Promote the further development and dissemination of instruments, such…"
+  },
+  {
+    "id": "P4-34c",
+    "kind": "action",
+    "priority": 4,
+    "level": "global_regional",
+    "para": 34,
+    "letter": "c",
+    "text": "To promote the further development of and investment in effective, nationally compatible, regional multi-hazard early warning mechanisms, where relevant, in line with the Global Framework for Climate Services, and facilitate the sharing and exchange of information across all countries",
+    "short": "Promote the further development of and investment in effective,…"
+  },
+  {
+    "id": "P4-34d",
+    "kind": "action",
+    "priority": 4,
+    "level": "global_regional",
+    "para": 34,
+    "letter": "d",
+    "text": "To enhance international mechanisms, such as the International Recovery Platform, for the sharing of experience and learning among countries and all relevant stakeholders",
+    "short": "Enhance international mechanisms, such as the International Recovery Platform,…"
+  },
+  {
+    "id": "P4-34e",
+    "kind": "action",
+    "priority": 4,
+    "level": "global_regional",
+    "para": 34,
+    "letter": "e",
+    "text": "To support, as appropriate, the efforts of relevant United Nations entities to strengthen and implement global mechanisms on hydrometeorological issues in order to raise awareness and improve understanding of water-related disaster risks and their impact on society, and advance strategies for disaster risk reduction upon the request of States",
+    "short": "Support, as appropriate, the efforts of relevant United Nations…"
+  },
+  {
+    "id": "P4-34f",
+    "kind": "action",
+    "priority": 4,
+    "level": "global_regional",
+    "para": 34,
+    "letter": "f",
+    "text": "To support regional cooperation to deal with disaster preparedness, including through common exercises and drills",
+    "short": "Support regional cooperation to deal with disaster preparedness, including…"
+  },
+  {
+    "id": "P4-34g",
+    "kind": "action",
+    "priority": 4,
+    "level": "global_regional",
+    "para": 34,
+    "letter": "g",
+    "text": "To promote regional protocols to facilitate the sharing of response capacities and resources during and after disasters",
+    "short": "Promote regional protocols to facilitate the sharing of response…"
+  },
+  {
+    "id": "P4-34h",
+    "kind": "action",
+    "priority": 4,
+    "level": "global_regional",
+    "para": 34,
+    "letter": "h",
+    "text": "To train the existing workforce and volunteers in disaster response.",
+    "short": "Train the existing workforce and volunteers in disaster response."
+  }
+]

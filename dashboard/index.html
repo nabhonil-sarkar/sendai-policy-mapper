@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sendai policy mapper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap">
+<style>
+/* VOICE: a policy desk's briefing graphic: calm, exact, caveats in plain view.
+   IDEA: a compliance audit sheet, one column per country ruled against the Sendai Framework's items.
+   PICTURE: the matrix itself; coral deepens where a plan says least about an item.
+   COLOUR and TYPE: Jakarta portfolio tokens (ink #070c12 night, #f6f5f1 paper, teal accent); coral for thin coverage. Lora titles, Inter text.
+   LAYOUT: title and key figures, then matrix with the evidence panel beside it, then shared blind spots, country profile, method. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#070c12);--card:light-dark(#ffffff,#0e1620);--ink:light-dark(#14222a,#e9eef0);--mute:light-dark(#55656d,#9aabb3);
+--line:light-dark(#d9dedf,#22303b);--accent:light-dark(#0f6b66,#5fd0c4);
+--hi:light-dark(#f4e6df,#1e1a1a);--md:light-dark(#e8a083,#8f4a35);--lo:light-dark(#c4502a,#ff7a59);
+--z0:light-dark(#eef3f2,#10201f);--z1:light-dark(#0f6b66,#5fd0c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,4.4vw,48px);max-width:22ch}h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:17px;margin:0 0 6px}
+p{max-width:68ch}a{color:var(--accent)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.dek{font-size:17px;color:var(--mute);margin:0 0 22px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:0;list-style:none}
+.kpis b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.kpis span{color:var(--mute);font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:10px 14px;min-height:44px;box-sizing:border-box;font-size:15px;display:flex;align-items:center}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--card)}
+button:focus-visible,select:focus-visible,.cell:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+select{font:16px Inter,sans-serif;padding:9px 10px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);align-items:center}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.panel .empty{color:var(--mute)}
+.ev{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:15px}
+.ev small,.meta{color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+table.m{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px}
+.m th{font-weight:500;text-align:left}
+.m thead th{font-size:13px;color:var(--mute);text-align:center;padding:4px 0;white-space:nowrap}
+.m thead th.nd{text-decoration:line-through;opacity:.7}
+.m td.lab{padding:2px 8px 2px 0;line-height:1.25;white-space:normal}
+.m td.lab small{color:var(--mute);font-size:13px;margin-right:6px;font-variant-numeric:tabular-nums}
+.m tr.sec th{font:600 15px Inter,sans-serif;padding:14px 0 4px;color:var(--ink)}
+.cell{all:unset;display:block;cursor:pointer;width:100%;min-width:30px;height:26px;border-radius:4px;box-sizing:border-box}
+.cell.none{cursor:default;background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 6px)}
+.cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.strip{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 16px;align-items:center}
+.track{position:relative;height:30px;border-bottom:1px solid var(--line)}
+.dot{position:absolute;top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--lo);border:2px solid var(--card)}
+.dot b{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:500 11px Inter,sans-serif;color:var(--mute)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.bars .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;margin:6px 0}
+.stack{display:flex;gap:2px;height:22px}.stack i{display:block;height:100%;border-radius:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+ol.low{padding-left:1.3em}ol.low li{margin:0 0 10px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}}
+@media(max-width:600px){.strip{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:minmax(0,1fr)}.m td.lab{font-size:13px}.cell{min-width:22px}}
+@media(prefers-reduced-motion:no-preference){.cell{transition:background-color .25s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Where ASEAN disaster plans say least about the Sendai Framework</h1>
+<p class="dek">This screen embeds 8 national disaster risk reduction plans and the ASEAN AADMER work programme. It then measures how much attention each plan gives to the Sendai Framework's 7 global targets and 59 national and local actions. It ranks what each plan emphasises. It does not measure what a country implements.</p>
+<ul class="kpis" id="kpis"></ul>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="controls">
+  <div class="seg" role="group" aria-label="Colour cells by">
+    <button id="lens-rel" aria-pressed="true">Relative attention</button>
+    <button id="lens-z" aria-pressed="false">Evidence score</button>
+  </div>
+  <div class="legend" id="legend"></div>
+</div>
+<div class="grid">
+  <div class="scroll"><table class="m" id="matrix"></table></div>
+  <aside class="panel" id="panel" aria-live="polite"><p class="empty">Select a cell to read the passages behind it. Each cell compares one Sendai item with one country's plan.</p></aside>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Shared blind spots: items most plans rank near the bottom</h2>
+<p class="note">Each dot is one country, placed by where the item ranks within that country's plan (0 = least attention of all 66 items, 1 = most). Only national plans are shown, not AADMER.</p>
+<div id="blind"></div>
+<div class="strip" aria-hidden="true"><span></span><div class="axis"><span>Least attention</span><span>Most attention</span></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="controls"><h2 style="margin:0 12px 0 0">Country profile</h2><label class="note" for="country">Country</label><select id="country"></select></div>
+<div class="cols">
+  <div><div id="docs"></div><h3 style="margin-top:18px">Attention by Sendai section</h3><div class="bars" id="bars"></div></div>
+  <div><h3>Lowest-attention items in this plan</h3><ol class="low" id="low"></ol></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap">
+<h2>How the scores are made, and their limits</h2>
+<p>Plans were split into passages of about 60 words. Each passage and each Sendai item was embedded with <span id="model"></span>. Thai and Indonesian plans were compared with Thai and Indonesian versions of the items. A passage's score for an item is its similarity to that item minus its average similarity to all 66 items. This stops generic disaster-management text from matching everything. A plan's evidence score is the mean of its 3 best passages, expressed as a z-score against 18 to 28 off-topic control queries written in the same policy register (tax, trade, sport). <b>Relative attention</b> ranks the 66 evidence scores within each plan into thirds, so it does not depend on language or document length.</p>
+<details><summary>Known limits</summary>
+<ul>
+<li>Embedding similarity finds text that is about an item. It cannot tell a commitment from a passing mention, and it cannot measure implementation, budgets or results.</li>
+<li>Relative attention is a ranking. Every plan has a "low" third, including strong plans.</li>
+<li>Evidence scores are not comparable across languages. Use the evidence lens to compare items within one plan.</li>
+<li>Outcome targets (for example, reducing economic loss) match background sections on past losses, so they rank high in most plans.</li>
+<li>A keyword check on 18 items in the English plans found a passage containing the item's keyword among the top 3 matches in 61% of cases. That is far above chance, but well short of manual coding.</li>
+<li>Brunei Darussalam, Cambodia and Singapore have no public standalone national DRR plan that could be retrieved, so their columns are blank. Myanmar's plan dates from 2017 and Indonesia's operational plan covered 2020 to 2024.</li>
+</ul></details>
+<p class="note">Sources: <a id="fw" href="#">Sendai Framework for Disaster Risk Reduction 2015–2030</a> (UNDRR) and the national documents listed in each country profile. Generated <span id="gen"></span>. Code and data: sendai-policy-mapper.</p>
+</div></section>
+</main>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const SECTIONS=[['T','Global targets'],['1','Priority 1 · Understanding disaster risk'],['2','Priority 2 · Disaster risk governance'],['3','Priority 3 · Investing in DRR for resilience'],['4','Priority 4 · Preparedness and Build Back Better']];
+const REL={high:'var(--hi)',medium:'var(--md)',low:'var(--lo)'};
+const RELNAME={high:'High',medium:'Medium',low:'Low'};
+let D,lens='rel',sel=null;
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('matrix').innerHTML='<caption>Could not load data.json.</caption>'});
+
+function zcolor(z){const t=Math.max(0,Math.min(1,(z+1)/7));return `color-mix(in oklab, var(--z1) ${Math.round(t*100)}%, var(--z0))`}
+function cellColor(c){return lens==='rel'?REL[c.rel]:zcolor(c.z)}
+function sec(it){return it.kind==='target'?'T':String(it.priority)}
+function nat(){return D.countries.filter(c=>!c.regional&&c.docs.length)}
+
+function init(){
+  const nd=D.countries.filter(c=>c.docs.length);
+  const ndocs=nd.reduce((a,c)=>a+c.docs.length,0), npass=nd.reduce((a,c)=>a+c.docs.reduce((b,x)=>b+(x.passages||0),0),0);
+  $('kpis').innerHTML=[[`${nat().length} of 10`,'ASEAN members with a public plan'],[ndocs,'documents, incl. AADMER'],[D.items.length,'Sendai targets and actions'],[npass.toLocaleString('en'),'passages embedded']].map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+  $('model').textContent=D.meta.model; $('gen').textContent=D.meta.generated; $('fw').href=D.meta.framework_url;
+  $('country').innerHTML=D.countries.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}${c.docs.length?'':' (no plan)'}</option>`).join('');
+  $('country').value='PHL';
+  $('lens-rel').onclick=()=>setLens('rel'); $('lens-z').onclick=()=>setLens('z');
+  $('country').onchange=profile;
+  drawMatrix(); legend(); blind(); profile();
+}
+function setLens(l){lens=l;$('lens-rel').setAttribute('aria-pressed',l==='rel');$('lens-z').setAttribute('aria-pressed',l==='z');legend();
+  for(const b of document.querySelectorAll('.cell[data-c]')){const c=D.cells[b.dataset.c][b.dataset.i];b.style.background=cellColor(c)}}
+function legend(){$('legend').innerHTML=lens==='rel'
+  ?['low','medium','high'].map(k=>`<span><i class="sw" style="background:${REL[k]}"></i>${RELNAME[k]} attention within the plan</span>`).join('')+'<span><i class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 5px)"></i>No plan</span>'
+  :`<span><i class="sw" style="background:${zcolor(-1)}"></i>z ≤ −1</span><span><i class="sw" style="background:${zcolor(2.5)}"></i>z 2.5</span><span><i class="sw" style="background:${zcolor(6)}"></i>z ≥ 6, specific evidence</span>`}
+
+function drawMatrix(){
+  const cs=D.countries;
+  let h=`<caption class="note" style="text-align:left;caption-side:bottom;padding-top:8px">Columns are ISO country codes; ASEAN is the regional AADMER work programme. Select a cell for evidence.</caption><thead><tr><th style="text-align:left">Sendai item</th>${cs.map(c=>`<th scope="col" class="${c.docs.length?'':'nd'}" title="${esc(c.name)}">${esc(c.code==='ASEAN'?'ASEAN':c.code)}</th>`).join('')}</tr></thead><tbody>`;
+  for(const [k,name] of SECTIONS){
+    h+=`<tr class="sec"><th colspan="${cs.length+1}">${esc(name)}</th></tr>`;
+    for(const it of D.items.filter(i=>sec(i)===k)){
+      h+=`<tr><td class="lab"><small>${esc(it.kind==='target'?'('+it.letter+')':it.para+'('+it.letter+')')}</small>${esc(it.short)}</td>`+cs.map(c=>{
+        const v=D.cells[c.code]?.[it.id];
+        if(!v)return `<td><span class="cell none" role="img" aria-label="${esc(c.name)}: no plan"></span></td>`;
+        return `<td><button class="cell" data-c="${esc(c.code)}" data-i="${esc(it.id)}" aria-pressed="false" style="background:${cellColor(v)}" aria-label="${esc(c.name)}, ${esc(it.short)}: ${RELNAME[v.rel]} attention, z ${v.z}"></button></td>`}).join('')+'</tr>';
+    }
+  }
+  $('matrix').innerHTML=h+'</tbody>';
+  $('matrix').addEventListener('click',e=>{const b=e.target.closest('.cell[data-c]');if(b)show(b.dataset.c,b.dataset.i,b)});
+}
+function docTitle(id){for(const c of D.countries)for(const d of c.docs)if(d.id===id)return d;return {title:id}}
+function show(code,iid,btn){
+  if(sel)sel.setAttribute('aria-pressed','false'); sel=btn; btn.setAttribute('aria-pressed','true');
+  const c=D.countries.find(x=>x.code===code), it=D.items.find(x=>x.id===iid), v=D.cells[code][iid], d=docTitle(v.doc);
+  $('panel').innerHTML=`<p class="meta">${esc(c.name)} · ${esc(it.kind==='target'?'Target ('+it.letter+')':'Priority '+it.priority+', paragraph '+it.para+'('+it.letter+')')}</p>
+  <h3>${esc(it.short)}</h3><p style="font-size:15px">${esc(it.text)}</p>
+  <p><b>${RELNAME[v.rel]} attention</b>: rank ${Math.round(v.pct*65)+1} of 66 in this plan · evidence z ${esc(v.z)}</p>
+  <p class="meta">Best-matching passages from <a href="${esc(d.url)}">${esc(d.title)}</a>${d.language&&d.language!=='en'?' (original language: '+esc(d.language)+')':''}</p>
+  ${v.ev.map(e=>`<div class="ev">${esc(e.text)}<br><small>Page ${esc(e.page)} · specificity ${esc(e.s)}</small></div>`).join('')}`;
+  if(window.matchMedia('(max-width:1000px)').matches)$('panel').scrollIntoView({block:'nearest'});
+}
+function blind(){
+  const ns=nat(), rows=D.items.map(it=>({it,v:ns.map(c=>({c:c.code,p:D.cells[c.code][it.id].pct}))})).map(r=>({...r,m:r.v.reduce((a,x)=>a+x.p,0)/r.v.length})).sort((a,b)=>a.m-b.m).slice(0,8);
+  $('blind').innerHTML=rows.map(r=>`<div class="strip"><div><b style="font-weight:500">${esc(r.it.short)}</b><div class="note">mean rank ${Math.round(r.m*65)+1} of 66</div></div><div class="track">${r.v.map((x,i)=>`<span class="dot" style="left:${(x.p*100).toFixed(1)}%" title="${esc(x.c)}: rank ${Math.round(x.p*65)+1}"><b style="top:${i%2?18:-17}px">${esc(x.c)}</b></span>`).join('')}</div></div>`).join('');
+}
+function profile(){
+  const code=$('country').value, c=D.countries.find(x=>x.code===code), row=D.cells[code];
+  $('docs').innerHTML=c.docs.length?c.docs.map(d=>`<p><a href="${esc(d.url)}">${esc(d.title)}</a><br><span class="meta">${esc(d.period)} · ${esc(d.pages)} pages · ${esc(d.passages)} passages · language ${esc(d.language)}${d.note?' · '+esc(d.note):''}</span></p>`).join(''):`<p>${esc(c.note||'No plan found.')}</p>`;
+  if(!row){$('bars').innerHTML='';$('low').innerHTML='';return}
+  $('bars').innerHTML=SECTIONS.map(([k,name])=>{const its=D.items.filter(i=>sec(i)===k),n=its.length,cnt={low:0,medium:0,high:0};its.forEach(i=>cnt[row[i.id].rel]++);
+    return `<div class="row"><span>${esc(name.split(' · ')[0])}<br><span class="note">${cnt.low} of ${n} low</span></span><div class="stack" role="img" aria-label="${cnt.low} low, ${cnt.medium} medium, ${cnt.high} high">${['low','medium','high'].filter(x=>cnt[x]).map(x=>`<i style="width:${100*cnt[x]/n}%;background:${REL[x]}"></i>`).join('')}</div></div>`}).join('');
+  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.z-b.v.z).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">z ${esc(v.z)}</span><br><span class="note">Closest passage, p.${esc(v.ev[0].page)}: ${esc(v.ev[0].text.slice(0,160))}…</span></li>`).join('');
+}
+}
+</script>
+</body>
+</html>

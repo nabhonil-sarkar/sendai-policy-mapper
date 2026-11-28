@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sendai-policy-mapper"
+version = "0.1.0"
+description = "Embed national DRR plans and map them onto the Sendai Framework's targets and priorities"
+requires-python = ">=3.10"
+dependencies = ["pymupdf>=1.24", "numpy>=1.26", "onnxruntime>=1.17", "tokenizers>=0.15", "pyyaml>=6"]
+
+[project.optional-dependencies]
+st = ["sentence-transformers>=3"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

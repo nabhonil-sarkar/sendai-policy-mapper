@@ -1,0 +1,60 @@
+{
+  "sendai": {
+    "file": "43291_sendaiframeworkfordrren.pdf",
+    "sha256": "8a2875d4b6d50a8f8057411980af5c1d3276c632dcb12e91b2a8faeb8da06491"
+  },
+  "ASEAN_AADMER": {
+    "file": "AADMER-Work-Programme-2021-2025.pdf",
+    "sha256": "fe167c08f7741809efa410a10d094dcbb7c17a41d22d0a40e7cbdd9772381749",
+    "pages": 134,
+    "passages": 775
+  },
+  "MYS_NDRRP": {
+    "file": "FINAL_COPY_NATIONAL_DISASTER_RISK_REDUCTION_POLICY_2030_PDF.pdf",
+    "sha256": "11bfbec597bb5d27f19fa53c33e5652781d06911c0fb6cbcbf4ee449a93c2368",
+    "pages": 53,
+    "passages": 114
+  },
+  "IDN_RIPB": {
+    "file": "Indonesia-Disaster-Management-Master-Plan-RIPB-2020-2044.pdf",
+    "sha256": "1ced989b0e69a9642addebc097bb1ddbac01ad2c20cda2d8a967b0eaab2e30a8",
+    "pages": 31,
+    "passages": 78
+  },
+  "IDN_RENAS": {
+    "file": "Renas-PB-2020-2024.pdf",
+    "sha256": "38bb31e58ba110de8a4412d24b7af370c51963110f101d662f24b63e28e9e90a",
+    "pages": 173,
+    "passages": 530
+  },
+  "THA_NDPMP": {
+    "file": "Thailand-National-Disaster-Prevention-and-Mitigation-Plan-2021-2027-compressed.pdf",
+    "sha256": "ccab7dd54c4338223697b1c8f4e46fdef4e8b5fbe226d3a2abe8bc1f7aa1b421",
+    "pages": 259,
+    "passages": 1312
+  },
+  "LAO_NSDRR": {
+    "file": "final-lao-nsdrr.pdf",
+    "sha256": "0dae530364454127773fc0bda90402aae23b6d4e2f28dd834943271de633d4a8",
+    "pages": 152,
+    "passages": 688
+  },
+  "MMR_MAPDRR": {
+    "file": "myanmar_action_plan_on_disaster_risk_reduction_2017.pdf",
+    "sha256": "6adb9a57a923a5267d5be1186ef68688db36a3746acfa01a54b88f0592adbe8a",
+    "pages": 100,
+    "passages": 418
+  },
+  "PHL_NDRRMP": {
+    "file": "philippines-ndrrmp.pdf",
+    "sha256": "3c5e1df4249e22df9ec39048273db7526ac499be95479f1643ef340c6b0a2318",
+    "pages": 136,
+    "passages": 715
+  },
+  "VNM_NDMP": {
+    "file": "vie212260.pdf",
+    "sha256": "a605a9eb589f8253f9a2f0bb27ab7c2caa79df6e35c1388c18e6a4b63aef926d",
+    "pages": 24,
+    "passages": 128
+  }
+}

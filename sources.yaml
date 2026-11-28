@@ -1,0 +1,107 @@
+# Documents analysed. `fingerprint` phrases (case-insensitive) identify a
+# downloaded PDF from the text of its first pages, so file names don't matter.
+framework:
+  id: sendai
+  title: Sendai Framework for Disaster Risk Reduction 2015-2030
+  publisher: UNDRR
+  url: https://www.preventionweb.net/files/43291_sendaiframeworkfordrren.pdf
+  fingerprint: ["sendai framework for disaster risk reduction 2015", "chart of the sendai framework"]
+
+documents:
+  - id: PHL_NDRRMP
+    country: PHL
+    title: National Disaster Risk Reduction and Management Plan 2020-2030
+    year: 2020
+    period: 2020-2030
+    language: en
+    url: https://www.preventionweb.net/media/92404/download
+    fingerprint: ["ndrrmp", "national disaster risk reduction and management plan"]
+  - id: IDN_RIPB
+    country: IDN
+    title: Rencana Induk Penanggulangan Bencana (Disaster Management Master Plan) 2020-2044
+    year: 2020
+    period: 2020-2044
+    language: id
+    url: https://www.preventionweb.net/media/111957/download
+    fingerprint: ["peraturan presiden republik indonesia nomor 87", "rencana induk penanggulangan bencana"]
+  - id: IDN_RENAS
+    country: IDN
+    title: Rencana Nasional Penanggulangan Bencana (National Disaster Management Plan) 2020-2024
+    year: 2020
+    period: 2020-2024
+    language: id
+    url: https://www.preventionweb.net/media/111955/download
+    fingerprint: ["(renas pb)", "pengantar kepala bnpb"]
+  - id: THA_NDPMP
+    country: THA
+    title: National Disaster Prevention and Mitigation Plan 2021-2027
+    year: 2021
+    period: 2021-2027
+    language: th
+    url: https://www.preventionweb.net/media/110528/download
+    fingerprint: ["แผนการป้องกันและบรรเทาสาธารณภัยแห่งชาติ", "สาธารณภัย"]
+  - id: VNM_NDMP
+    country: VNM
+    title: Natural Disaster Management Plan by 2025 (Decision 342/QD-TTg, implementing the National Strategy to 2030)
+    year: 2022
+    period: 2022-2025
+    language: en
+    note: Official English translation hosted by FAOLEX. Implements the National Strategy on Natural Disaster Prevention and Control to 2030 (Decision 379/QD-TTg).
+    url: https://faolex.fao.org/docs/pdf/vie212260.pdf
+    fingerprint: ["342/qd-ttg", "natural disaster management plan"]
+  - id: MYS_NDRRP
+    country: MYS
+    title: National Disaster Risk Reduction Policy 2030
+    year: 2023
+    period: to 2030
+    language: en
+    url: https://www.nadma.gov.my/images/2026/dalaman/FINAL_COPY_NATIONAL_DISASTER_RISK_REDUCTION_POLICY_2030_PDF.pdf
+    fingerprint: ["national disaster risk reduction policy", "nadma"]
+  - id: MMR_MAPDRR
+    country: MMR
+    title: Myanmar Action Plan on Disaster Risk Reduction 2017
+    year: 2017
+    period: 2017-2030
+    language: en
+    url: https://www.preventionweb.net/media/59960/download
+    fingerprint: ["myanmar action plan on disaster risk reduction", "mapdrr", "myanmar"]
+  - id: LAO_NSDRR
+    country: LAO
+    title: National Strategy on Disaster Risk Reduction 2021-2030
+    year: 2021
+    period: 2021-2030
+    language: lo+en
+    note: Bilingual Lao and English edition.
+    url: https://www.preventionweb.net/media/76795/download
+    fingerprint: ["national strategy on disaster risk reduction (nsdrr)", "ສາທາລະນະລັດ"]
+  - id: ASEAN_AADMER
+    country: ASEAN
+    title: AADMER Work Programme 2021-2025
+    year: 2021
+    period: 2021-2025
+    language: en
+    regional: true
+    url: https://asean.org/wp-content/uploads/2021/08/AADMER-Work-Programme-2021-2025.pdf
+    fingerprint: ["aadmer work programme", "asean agreement on disaster management"]
+
+# ASEAN members for which no standalone national DRR plan was found publicly.
+no_document:
+  - country: KHM
+    note: The National Action Plan for DRR 2019-2023 is not publicly available online; the only plan found (SNAP 2008-2013) predates Sendai and could not be downloaded.
+  - country: BRN
+    note: No public standalone national DRR strategy located (searched PreventionWeb, NDMC Brunei).
+  - country: SGP
+    note: No standalone national DRR plan; DRR is spread across agency plans (e.g. SCDF, PUB, MSE).
+
+countries:
+  BRN: Brunei Darussalam
+  KHM: Cambodia
+  IDN: Indonesia
+  LAO: Lao PDR
+  MYS: Malaysia
+  MMR: Myanmar
+  PHL: Philippines
+  SGP: Singapore
+  THA: Thailand
+  VNM: Viet Nam
+  ASEAN: ASEAN (regional)
