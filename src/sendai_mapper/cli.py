@@ -22,7 +22,7 @@ import numpy as np
 from .framework import parse_framework, PRIORITIES
 from .controls import CONTROL_QUERIES
 from .match import score_document, score_document_rerank
-from .pdftext import chunk_pages, read_pages
+from .pdftext import chunk_pages, printed_page_labels, read_pages
 from .sources import identify, load_sources
 
 
@@ -59,13 +59,19 @@ def run(args) -> None:
             continue
         pages = read_pages(found[d["id"]])
         ps = chunk_pages(d["id"], pages, target_words=args.words, max_words=int(args.words * 1.6), min_words=20)
+        labels = printed_page_labels(found[d["id"]])
+        for p in ps:
+            p.page_label, p.page_end_label = labels[p.page - 1], labels[p.page_end - 1]
         manifest[d["id"]].update(pages=len(pages), passages=len(ps))
         passages.extend(ps)
         print(f"{d['id']:14s} {len(pages):4d} pages {len(ps):5d} passages")
     with open(out / "passages.jsonl", "w", encoding="utf-8") as f:
         for p in passages:
-            f.write(json.dumps(p.to_dict(), ensure_ascii=False) + "\n")
+            f.write(json.dumps(p.to_dict() | {"page_label": p.page_label, "page_end_label": p.page_end_label},
+                               ensure_ascii=False) + "\n")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    if args.extract_only:
+        return
 
     from .embed import OnnxBgeM3Embedder, OnnxE5Embedder, OnnxReranker, SentenceTransformerEmbedder
     emb = {"st": lambda: SentenceTransformerEmbedder(), "e5": lambda: OnnxE5Embedder(args.model),
@@ -126,6 +132,7 @@ def main(argv=None):
     r.add_argument("--out", default="data")
     r.add_argument("--k", type=int, default=3)
     r.add_argument("--words", type=int, default=60, help="target passage length in words")
+    r.add_argument("--extract-only", action="store_true", help="stop after writing passages.jsonl")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         run(a)

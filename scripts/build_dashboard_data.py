@@ -10,8 +10,6 @@ sys.path.insert(0, str(ROOT / "src"))
 from sendai_mapper.framework import PRIORITIES
 from sendai_mapper.match import Z_ADDRESSED, Z_PARTIAL, level
 
-SNIPPET = 340
-
 
 # Second model whose within-plan ranking is averaged with the primary one.
 SECOND = ROOT / "data" / "bge-m3" / "scores.json"
@@ -48,20 +46,23 @@ def main(data=ROOT / "data", out=ROOT / "dashboard" / "data.json"):
             "note": nd["note"] if nd else None,
         })
 
-    cells = {}
+    cells, used = {}, set()
     for c in countries:
         if not c["docs"]:
             continue
         row = {}
         for it in items:
-            best = max((run["scores"][d["id"]]["items"][it["id"]] | {"doc": d["id"]} for d in c["docs"]), key=lambda r: r["z"])
-            ev = []
-            for pidx, sim in best["top"][:2]:
-                p = passages[pidx]
-                t = " ".join(p["text"].split())
-                ev.append({"doc": p["doc_id"], "page": p["page"], "s": round(sim, 3),
-                           "text": t[:SNIPPET] + ("…" if len(t) > SNIPPET else "")})
-            row[it["id"]] = {"z": round(best["z"], 2), "lv": level(best["z"]), "doc": best["doc"], "ev": ev}
+            per = [run["scores"][d["id"]]["items"][it["id"]] | {"doc": d["id"]} for d in c["docs"]]
+            best = max(per, key=lambda r: r["z"])
+            for r in per:
+                for pidx, _ in r["top"][:2]:
+                    used.add(pidx)
+            row[it["id"]] = {"z": round(best["z"], 2), "lv": level(best["z"]), "doc": best["doc"],
+                             "ev": [[pidx, round(sim, 3)] for pidx, sim in best["top"][:2]]}
+            if len(per) > 1:   # keep each plan's own result so they stay distinguishable
+                row[it["id"]]["by_doc"] = [{"doc": r["doc"], "z": round(r["z"], 2),
+                                            "ev": [[pidx, round(sim, 3)] for pidx, sim in r["top"][:2]]}
+                                           for r in per]
         # Within-plan relative attention (language-neutral; see docs/METHOD.md).
         # With a second model, each item's percentile is the mean of the two
         # models' percentiles, re-ranked; `agree` says whether both models put
@@ -85,6 +86,12 @@ def main(data=ROOT / "data", out=ROOT / "dashboard" / "data.json"):
         "priorities": {str(k): v for k, v in PRIORITIES.items()},
         "items": [{k: it[k] for k in ("id", "kind", "priority", "para", "letter", "short", "text")} for it in items],
         "countries": countries, "cells": cells,
+        # Full passage text, keyed by line number in data/passages.jsonl. Pages are
+        # 1-based PDF page indexes; *_label is the number printed on that page, if read.
+        "passages": {str(i): {"doc": passages[i]["doc_id"], "page": passages[i]["page"],
+                              "page_end": passages[i]["page_end"], "label": passages[i].get("page_label"),
+                              "label_end": passages[i].get("page_end_label"),
+                              "text": " ".join(passages[i]["text"].split())} for i in sorted(used)},
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size/1e3:.0f} KB)")
 

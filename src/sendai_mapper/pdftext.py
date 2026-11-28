@@ -19,8 +19,9 @@ _DEBRIS = re.compile("[\u011c\u011e\uf700-\uf8ff]")
 class Passage:
     doc_id: str
     idx: int
-    page: int          # 1-based page where the passage starts
+    page: int          # 1-based PDF page index where the passage starts
     text: str
+    page_end: int = 0  # 1-based PDF page index where it ends (passages may run on)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -31,6 +32,27 @@ def read_pages(path: str | Path) -> list[str]:
     with pymupdf.open(path) as doc:
         pages = [clean_page(p.get_text("text")) for p in doc]
     return pages
+
+
+def printed_page_labels(path: str | Path) -> list[str | None]:
+    """Printed page number of each PDF page, or None where it cannot be read.
+
+    A page's label is a standalone number in its first or last four lines, kept
+    only when a neighbouring page carries the adjacent number (n-1 before or n+1
+    after). This rejects stray numbers (years, table cells) and handles
+    numbering that restarts between sections.
+    """
+    with pymupdf.open(path) as doc:
+        cands = []
+        for pg in doc:
+            lines = [l.strip() for l in pg.get_text("text").split("\n") if l.strip()]
+            nums = {int(re.sub(r"\D", "", l)) for l in lines[:4] + lines[-4:] if _PAGE_NUM.match(l)}
+            cands.append(nums)
+    out: list[str | None] = []
+    for i, nums in enumerate(cands):
+        ok = [n for n in nums if (i > 0 and n - 1 in cands[i - 1]) or (i + 1 < len(cands) and n + 1 in cands[i + 1])]
+        out.append(str(ok[0]) if len(ok) == 1 else None)
+    return out
 
 
 def clean_page(text: str) -> str:
@@ -84,19 +106,20 @@ def chunk_pages(doc_id: str, pages: list[str], target_words: int = 160,
 
     passages: list[Passage] = []
     buf: list[str] = []
-    buf_page = None
+    buf_page = last_page = None
     for pno, text in units:
         if buf_page is None:
             buf_page = pno
         if buf and _words(" ".join(buf)) + _words(text) > max_words:
-            passages.append(Passage(doc_id, len(passages), buf_page, " ".join(buf)))
+            passages.append(Passage(doc_id, len(passages), buf_page, " ".join(buf), last_page))
             buf, buf_page = [], pno
         buf.append(text)
+        last_page = pno
         if _words(" ".join(buf)) >= target_words:
-            passages.append(Passage(doc_id, len(passages), buf_page, " ".join(buf)))
+            passages.append(Passage(doc_id, len(passages), buf_page, " ".join(buf), last_page))
             buf, buf_page = [], None
     if buf and _words(" ".join(buf)) >= min_words:
-        passages.append(Passage(doc_id, len(passages), buf_page, " ".join(buf)))
+        passages.append(Passage(doc_id, len(passages), buf_page, " ".join(buf), last_page))
     return [p for p in passages if _words(p.text) >= min_words and _alpha_ratio(p.text) > 0.5]
 
 

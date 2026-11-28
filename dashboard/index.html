@@ -174,6 +174,10 @@ function drawMatrix(){
   $('matrix').innerHTML=h+'</tbody>';
   $('matrix').addEventListener('click',e=>{const b=e.target.closest('.cell[data-c]');if(b)show(b.dataset.c,b.dataset.i,b)});
 }
+function pageRef(p){const pdf=p.page_end>p.page?`PDF pp. ${p.page}–${p.page_end}`:`PDF p. ${p.page}`;
+  const pr=p.label?(p.label_end&&p.label_end!==p.label?`printed pp. ${p.label}–${p.label_end}`:`printed p. ${p.label}`):'no printed page number read';
+  return `${pdf} (${pr})`}
+function evHtml(ev){return ev.map(([i,s])=>{const p=D.passages[i];return `<div class="ev">${esc(p.text)}<br><small>${esc(docTitle(p.doc).title)} · ${esc(pageRef(p))} · passage ${esc(i)} · specificity ${esc(s)}</small></div>`}).join('')}
 function docTitle(id){for(const c of D.countries)for(const d of c.docs)if(d.id===id)return d;return {title:id}}
 function show(code,iid,btn){
   if(sel)sel.setAttribute('aria-pressed','false'); sel=btn; btn.setAttribute('aria-pressed','true');
@@ -181,8 +185,7 @@ function show(code,iid,btn){
   $('panel').innerHTML=`<p class="meta">${esc(c.name)} · ${esc(it.kind==='target'?'Target ('+it.letter+')':'Priority '+it.priority+', paragraph '+it.para+'('+it.letter+')')}</p>
   <h3>${esc(it.short)}</h3><p style="font-size:15px">${esc(it.text)}</p>
   <p><b>${RELNAME[v.rel]} attention</b>: rank ${Math.round(v.pct*65)+1} of 66 in this plan${v.pa!=null?` (e5-small rank ${Math.round(v.pa*65)+1}, bge-m3 rank ${Math.round(v.pb*65)+1}; ${v.agree?'both models agree on the level':'the models disagree on the level'})`:''} · evidence z ${esc(v.z)}</p>
-  <p class="meta">Best-matching passages from <a href="${esc(d.url)}">${esc(d.title)}</a>${d.language&&d.language!=='en'?' (original language: '+esc(d.language)+')':''}</p>
-  ${v.ev.map(e=>`<div class="ev">${esc(e.text)}<br><small>Page ${esc(e.page)} · specificity ${esc(e.s)}</small></div>`).join('')}`;
+  ${(v.by_doc||[{doc:v.doc,z:v.z,ev:v.ev}]).map(r=>{const d=docTitle(r.doc);return `<p class="meta" style="margin-top:14px">Best-matching passages from <a href="${esc(d.url)}">${esc(d.title)}</a>${d.language&&d.language!=='en'?' (original language: '+esc(d.language)+')':''}${v.by_doc?' · evidence z '+esc(r.z)+(r.doc===v.doc?' (higher of the two plans, used for the rank)':''):''}</p>${evHtml(r.ev)}`}).join('')}`;
   if(window.matchMedia('(max-width:1000px)').matches)$('panel').scrollIntoView({block:'nearest'});
 }
 function blind(){
@@ -195,7 +198,7 @@ function profile(){
   if(!row){$('bars').innerHTML='';$('low').innerHTML='';return}
   $('bars').innerHTML=SECTIONS.map(([k,name])=>{const its=D.items.filter(i=>sec(i)===k),n=its.length,cnt={low:0,medium:0,high:0};its.forEach(i=>cnt[row[i.id].rel]++);
     return `<div class="row"><span>${esc(name.split(' · ')[0])}<br><span class="note">${cnt.low} of ${n} low</span></span><div class="stack" role="img" aria-label="${cnt.low} low, ${cnt.medium} medium, ${cnt.high} high">${['low','medium','high'].filter(x=>cnt[x]).map(x=>`<i style="width:${100*cnt[x]/n}%;background:${REL[x]}"></i>`).join('')}</div></div>`}).join('');
-  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.pct-b.v.pct).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">rank ${Math.round(v.pct*65)+1} of 66${v.agree?'':' · models disagree'}</span><br><span class="note">Closest passage, p.${esc(v.ev[0].page)}: ${esc(v.ev[0].text.slice(0,160))}…</span></li>`).join('');
+  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.pct-b.v.pct).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">rank ${Math.round(v.pct*65)+1} of 66${v.agree?'':' · models disagree'}</span><br><span class="note">Closest passage (${esc(docTitle(D.passages[v.ev[0][0]].doc).title)}, ${esc(pageRef(D.passages[v.ev[0][0]]))}): ${esc(D.passages[v.ev[0][0]].text)}</span></li>`).join('');
 }
 }
 </script>
