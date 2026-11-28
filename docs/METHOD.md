@@ -2,8 +2,11 @@
 
 ## Question
 
-For each ASEAN national disaster risk reduction (DRR) plan, which Sendai Framework
-targets and national/local actions does the plan give the least textual attention to?
+For each ASEAN national disaster risk reduction (DRR) plan and each Sendai Framework
+target or national/local action: **which passages did the search find for this item, and
+what kind of evidence are they?** Items are also ranked within each plan by how strongly
+the search matched. A low rank means the search found less. It is not evidence that a
+plan neglects an item; that claim would need manual reading of the whole plan.
 
 This is a **screening** question about what plans *say*. It is not a question about
 what governments implement, fund or achieve. The Sendai Framework Monitor is the
@@ -34,7 +37,14 @@ parsed but not scored. Each item has a short label written by hand (`framework.S
 
 1. **Extraction.** PyMuPDF text, with hyphenation and line wraps repaired, page numbers
    dropped and Thai font-encoding debris (U+011E/U+011C) removed. Passages target 60
-   word-equivalents (6 characters = 1 word for unspaced scripts) and never cross pages.
+   word-equivalents (6 characters = 1 word for unspaced scripts). About 10% of passages
+   run onto the next page; each passage records its first and last PDF page
+   (`page`, `page_end`, 1-based PDF page indexes) and, where it can be read, the number
+   printed on those pages (`page_label`, `page_end_label`). Printed numbers come from the
+   PDF's own page labels (Myanmar) or from a standalone number at the top or bottom of
+   the page that agrees with a neighbouring page. They differ from the PDF index by 14 pages in the
+   Philippine plan, 11 in the Thai plan and 18 in the Myanmar plan. Malaysia, Vietnam and the Indonesian
+   RIPB have no printed numbers that could be read, so only PDF pages are given.
 2. **Embedding.** `multilingual-e5-small` (ONNX, int8 quantised), with E5 `query:` and
    `passage:` prefixes. Query text = hand label + full item text. Plans in Thai and Indonesian are scored
    with Thai and Indonesian versions of the items and controls (`src/sendai_mapper/queries/`). These are
@@ -63,11 +73,57 @@ parsed but not scored. Each item has a short label written by hand (`framework.S
   keyword. Raw full-text queries: 0.34. Centred: 0.50. Centred with label and text (used): 0.61.
   The base rate of keyword passages is 1–3%. Caveat: the hand labels use some of the
   same keywords, so this check flatters label-based queries.
-* **Graded retrieval benchmark** (`scripts/benchmark.py`, `bench/`). 32 (plan, item)
+* **Evidence-type labels (v2, current)** (`scripts/regrade.py`, `bench/regraded_v2.csv`).
+  The earlier 0–2 grades were replaced with labels that say what the text contains:
+  `unrelated`, `background_or_mention`, `stated_objective`, `specified_action`,
+  `insufficient_context`. The grader (Claude, `claude-opus-5-5`) sees the full Sendai item and the full
+  passage, and nothing else: no retrieval score, rank, earlier grade or system name. Every
+  positive label must quote the passage, and the quote is checked automatically as a
+  substring after whitespace is collapsed. That catches invented quotes, not misreadings.
+  No second model family was available, so each judgement was graded **twice, blind, in a
+  different random order**, by separate sessions of the same model. This is a consistency
+  check, not independent agreement. Where the two runs differ the label is `uncertain`.
+  `human_label` columns are left blank for later review.
+  * All 222 earlier judgements regraded: the runs agreed on 197 (89%), 25 are uncertain,
+    and every positive label's quote was verified.
+  * 12 test cases with clear expected answers were mixed in blind. Both runs matched all 12.
+    C01/C02 were specified by the author: Malaysian passage 2816 sets a target to reduce the
+    number of affected people, which must count for T-b and not for the mortality target T-a.
+    C03–C12 were written by Claude, so they test the grader against the same model's own
+    judgement and are weaker evidence.
+  * Under the stricter, item-specific labels, the retrieval results look worse than under
+    the old grades. Topical relevance and specified-action retrieval are reported
+    separately (first result, 32 pairs):
+
+  | System | Relevant (mention, objective or action) | Specified action | Uncertain |
+  |---|---|---|---|
+  | e5-small | 14 / 32 | 7 / 32 | 5 |
+  | bge-m3 | 15 / 32 | 6 / 32 | 4 |
+  | bge-m3 + reranker | 12 / 32 | 5 / 32 | 5 |
+  | e5-small + bge-m3 (RRF) | 15 / 32 | 9 / 32 | 4 |
+
+  The old 0–2 grades had counted e5's first result as relevant in 24 of 32 pairs; 11 of 32
+  had the old action-or-commitment grade. Much of that difference is passages about a
+  neighbouring item (affected people for mortality, generic preparedness for stockpiles),
+  which the new labels reject.
+* **Second search for low-ranked items** (`scripts/second_search.py`, `bench/second_search.csv`).
+  The relative ranking puts 22 of every plan's 66 items in the bottom third by construction,
+  so each of these 176 country–item cells (198 plan–item pairs, as Indonesia has two plans)
+  got a second search: the top 3 passages of the two embedding models (RRF), plus the top 3
+  of a keyword search in the plan's language (`src/sendai_mapper/keywords/keywords.json`,
+  written with an LLM; Indonesian and Thai lists need a native speaker's review; the Lao plan is searched with
+  English keywords only). All 921 candidates were graded with the v2 labels in two blind runs (100
+  disagreements, uncertain). Keyword candidates were far more often relevant than embedding
+  candidates: 169 of 327 versus 116 of 550. Per cell, the best agreed label was a specified
+  action in 56, a stated objective in 24 and background only in 46. In 50 cells,
+  14 of them with only uncertain candidates, no supporting passage was found in the searches run. The dashboard
+  shows the best supporting passage with its page, label and quote, or says "No supporting
+  passage found in the searches run."
+* **Graded retrieval benchmark, v1 (superseded)** (`scripts/benchmark.py`, `bench/labels.csv`). 32 (plan, item)
   pairs: 24 in six English documents, 4 in the Indonesian Renas PB and 4 in the Thai plan.
   The top 3 passages of every system were pooled and each graded 0 (not about the item),
   1 (relevant) or 2 (specific action or commitment). Grades are in `bench/labels.csv`.
-  **They were assigned by an LLM (Claude) and still need review by the author.**
+  **They were assigned by an LLM (Claude) without blinding and are kept only for the record.**
 
   | System | P@1 | P@3 | nDCG@3 | P@1 English (24) | P@1 Thai+Indonesian (8) |
   |---|---|---|---|---|---|
@@ -88,9 +144,9 @@ parsed but not scored. Each item has a short label written by hand (`framework.S
 * **Spot checks.** Before centring, the Malaysian policy's generic definition
   paragraph (p. 18) was the best match for tourism, mortality registry and insurance.
   After centring it was not.
-* **Manual validation (to do).** `data/validation_sample.csv` holds 48 stratified
-  (plan, item) pairs with the top passage. Label each one as 0 (not about the item), 1 (mentions it)
-  or 2 (commits to action), then report agreement with the model levels.
+* **Human review (optional).** All evaluation is machine-graded. `bench/regraded_v2.csv`
+  and `bench/second_search.csv` carry blank `human_label` / `human_notes` columns for
+  later review; `data/validation_sample.csv` is the older 48-pair sample.
 
 ## Known limits
 

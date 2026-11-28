@@ -52,6 +52,9 @@ table.m{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px}
 .m tr.sec th{font:600 15px Inter,sans-serif;padding:14px 0 4px;color:var(--ink)}
 .cell{all:unset;display:block;cursor:pointer;width:100%;min-width:30px;height:26px;border-radius:4px;box-sizing:border-box}
 .cell.none{cursor:default;background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 6px)}
+.cell.found::after{content:"";display:block;width:8px;height:8px;margin:9px auto 0;border-radius:50%;background:var(--ink)}
+.q{background:rgba(95,208,196,.18);border-radius:3px;padding:0 2px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.02em;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px}
 .cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
 .strip{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 16px;align-items:center}
 .track{position:relative;height:30px;border-bottom:1px solid var(--line)}
@@ -71,8 +74,8 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Where ASEAN disaster plans say least about the Sendai Framework</h1>
-<p class="dek">This screen embeds 8 national disaster risk reduction plans and the ASEAN AADMER work programme. It then measures how much attention each plan gives to the Sendai Framework's 7 global targets and 59 national and local actions. It ranks what each plan emphasises. It does not measure what a country implements.</p>
+<h1>What a search finds in ASEAN disaster plans for each Sendai item</h1>
+<p class="dek">This screen embeds 8 national disaster risk reduction plans and the ASEAN AADMER work programme. For each of the Sendai Framework's 7 global targets and 59 national and local actions, it shows which passages a search found in each plan and what kind of evidence they are. A low rank means the search found less for that item. It does not show that a plan neglects the item, and it says nothing about implementation.</p>
 <ul class="kpis" id="kpis"></ul>
 </div></header>
 
@@ -92,8 +95,8 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 </div></section>
 
 <section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
-<h2>Shared blind spots: items most plans rank near the bottom</h2>
-<p class="note">Each dot is one country, placed by where the item ranks within that country's plan (0 = least attention of all 66 items, 1 = most). Only national plans are shown, not AADMER.</p>
+<h2>Items the search ranks lowest in most plans</h2>
+<p class="note">Each dot is one country, placed by where the item ranks within that country's plan (0 = least attention of all 66 items, 1 = most). Only national plans are shown, not AADMER. Each low-ranked item got a second search (embedding plus keywords in the plan's language), and the counts below say what that search found.</p>
 <div id="blind"></div>
 <div class="strip" aria-hidden="true"><span></span><div class="axis"><span>Least attention</span><span>Most attention</span></div></div>
 </div></section>
@@ -102,20 +105,21 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <div class="controls"><h2 style="margin:0 12px 0 0">Country profile</h2><label class="note" for="country">Country</label><select id="country"></select></div>
 <div class="cols">
   <div><div id="docs"></div><h3 style="margin-top:18px">Attention by Sendai section</h3><div class="bars" id="bars"></div></div>
-  <div><h3>Lowest-attention items in this plan</h3><ol class="low" id="low"></ol></div>
+  <div><h3>Lowest-ranked items in this plan, with the second search</h3><ol class="low" id="low"></ol></div>
 </div>
 </div></section>
 
 <section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap">
 <h2>How the scores are made, and their limits</h2>
 <p>Plans were split into passages of about 60 words. Each passage and each Sendai item was embedded with two models, <span id="model"></span> and bge-m3. Thai and Indonesian plans were compared with Thai and Indonesian versions of the items. A passage's score for an item is its similarity to that item minus its average similarity to all 66 items. This stops generic disaster-management text from matching everything. A plan's evidence score is the mean of its 3 best passages, expressed as a z-score against 18 to 28 off-topic control queries written in the same policy register (tax, trade, sport). <b>Relative attention</b> ranks the 66 evidence scores within each plan, averages the two models' ranks, and splits the result into thirds. It therefore does not depend on language or document length. Faded cells are those where the two models, taken separately, put the item in different thirds. Evidence passages and z-scores come from e5-small.</p>
+<p>Every item in a plan's bottom third got a <b>second search</b>: the top 3 passages of the two embedding models, plus the top 3 passages of a keyword search in the plan's language. A language model (Claude) graded each candidate twice, blind and in a different order, as unrelated, background or mention, stated objective, specified action, or insufficient context, and had to quote the passage for each positive label. The quote is checked automatically against the passage text. Where the two gradings differ the result is shown as uncertain and is not used. All evaluation here is machine-graded; no human has reviewed the labels.</p>
 <details><summary>Known limits</summary>
 <ul>
 <li>Embedding similarity finds text that is about an item. It cannot tell a commitment from a passing mention, and it cannot measure implementation, budgets or results.</li>
 <li>Relative attention is a ranking. Every plan has a "low" third, including strong plans.</li>
 <li>Evidence scores are not comparable across languages. Use the evidence lens to compare items within one plan.</li>
 <li>Outcome targets (for example, reducing economic loss) match background sections on past losses, so they rank high in most plans.</li>
-<li>On a graded benchmark of 32 plan–item pairs (162 passages graded 0 to 2 by an LLM, not yet by a human), e5-small's best passage was relevant in 75% of pairs. bge-m3 reached 69%, and bge-m3 with a bge-reranker-v2-m3 cross-encoder reached 56%. None of these differences is significant at this sample size. The two models' within-plan rankings correlate at 0.54 to 0.79 (Spearman), which is why the dashboard uses both and fades cells where they disagree.</li>
+<li id="evalli"></li>
 <li>Brunei Darussalam, Cambodia and Singapore have no public standalone national DRR plan that could be retrieved, so their columns are blank. Myanmar's plan dates from 2017 and Indonesia's operational plan covered 2020 to 2024.</li>
 </ul></details>
 <p class="note">Sources: <a id="fw" href="#">Sendai Framework for Disaster Risk Reduction 2015–2030</a> (UNDRR) and the national documents listed in each country profile. Generated <span id="gen"></span>. Code and data: sendai-policy-mapper.</p>
@@ -123,6 +127,8 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 </main>
 
 <script>
+var LABEL={specified_action:'Specified action',stated_objective:'Stated objective',background_or_mention:'Background or mention'};
+
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -146,7 +152,7 @@ function init(){
   const nd=D.countries.filter(c=>c.docs.length);
   const ndocs=nd.reduce((a,c)=>a+c.docs.length,0), npass=nd.reduce((a,c)=>a+c.docs.reduce((b,x)=>b+(x.passages||0),0),0);
   $('kpis').innerHTML=[[`${nat().length} of 10`,'ASEAN members with a public plan'],[ndocs,'documents, incl. AADMER'],[D.items.length,'Sendai targets and actions'],[npass.toLocaleString('en'),'passages embedded']].map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
-  $('model').textContent=D.meta.model; $('gen').textContent=D.meta.generated; $('fw').href=D.meta.framework_url;
+  $('model').textContent=D.meta.model; if(D.meta.eval){const E=D.meta.eval,S=E.systems,f=k=>{const s=S[k];return `${k}: first result relevant in ${s['rel@1']} of ${s.n}, a specified action in ${s['act@1']} of ${s.n}, uncertain in ${s['unc@1']}`};$('evalli').textContent=`Machine-graded benchmark of ${S['e5-small'].n} plan–item pairs (${E.judgements} judgements, two blind gradings each; they disagreed on ${E.disagree}, which count as uncertain). Topical relevance and specified-action retrieval are reported separately: ${['e5-small','bge-m3','bge-m3+reranker'].map(f).join('; ')}. The grader matched the expected answer in ${E.calibration_pass} of ${E.calibration} test cases with clear answers, such as a target on affected people that must not count as evidence for the mortality target. These differences between models are within noise at this sample size.`} $('gen').textContent=D.meta.generated; $('fw').href=D.meta.framework_url;
   $('country').innerHTML=D.countries.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}${c.docs.length?'':' (no plan)'}</option>`).join('');
   $('country').value='PHL';
   $('lens-rel').onclick=()=>setLens('rel'); $('lens-z').onclick=()=>setLens('z');
@@ -156,7 +162,7 @@ function init(){
 function setLens(l){lens=l;$('lens-rel').setAttribute('aria-pressed',l==='rel');$('lens-z').setAttribute('aria-pressed',l==='z');legend();
   for(const b of document.querySelectorAll('.cell[data-c]')){const c=D.cells[b.dataset.c][b.dataset.i];b.style.background=cellColor(c);b.style.opacity=cellOp(c)}}
 function legend(){$('legend').innerHTML=lens==='rel'
-  ?['low','medium','high'].map(k=>`<span><i class="sw" style="background:${REL[k]}"></i>${RELNAME[k]} attention within the plan</span>`).join('')+'<span><i class="sw" style="background:var(--lo);opacity:.42"></i>Faded: the two models disagree</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 5px)"></i>No plan</span>'
+  ?['low','medium','high'].map(k=>`<span><i class="sw" style="background:${REL[k]}"></i>${RELNAME[k]} attention within the plan</span>`).join('')+'<span><i class="sw" style="background:var(--lo);opacity:.42"></i>Faded: the two models disagree</span><span><i class="sw" style="background:var(--lo);display:inline-grid;place-items:center"><b style="width:6px;height:6px;border-radius:50%;background:var(--ink)"></b></i>Low, but the second search found a stated objective or action</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 5px)"></i>No plan</span>'
   :`<span><i class="sw" style="background:${zcolor(-1)}"></i>z ≤ −1</span><span><i class="sw" style="background:${zcolor(2.5)}"></i>z 2.5</span><span><i class="sw" style="background:${zcolor(6)}"></i>z ≥ 6, specific evidence</span>`}
 
 function drawMatrix(){
@@ -168,7 +174,7 @@ function drawMatrix(){
       h+=`<tr><td class="lab"><small>${esc(it.kind==='target'?'('+it.letter+')':it.para+'('+it.letter+')')}</small>${esc(it.short)}</td>`+cs.map(c=>{
         const v=D.cells[c.code]?.[it.id];
         if(!v)return `<td><span class="cell none" role="img" aria-label="${esc(c.name)}: no plan"></span></td>`;
-        return `<td><button class="cell" data-c="${esc(c.code)}" data-i="${esc(it.id)}" aria-pressed="false" style="background:${cellColor(v)};opacity:${cellOp(v)}" aria-label="${esc(c.name)}, ${esc(it.short)}: ${RELNAME[v.rel]} attention${v.agree===false?' (models disagree)':''}, z ${v.z}"></button></td>`}).join('')+'</tr>';
+        return `<td><button class="cell${found(v)?' found':''}" data-c="${esc(c.code)}" data-i="${esc(it.id)}" aria-pressed="false" style="background:${cellColor(v)};opacity:${cellOp(v)}" aria-label="${esc(c.name)}, ${esc(it.short)}: ${RELNAME[v.rel]} attention${v.agree===false?' (models disagree)':''}, z ${v.z}"></button></td>`}).join('')+'</tr>';
     }
   }
   $('matrix').innerHTML=h+'</tbody>';
@@ -178,6 +184,12 @@ function pageRef(p){const pdf=p.page_end>p.page?`PDF pp. ${p.page}–${p.page_en
   const pr=p.label?(p.label_end&&p.label_end!==p.label?`printed pp. ${p.label}–${p.label_end}`:`printed p. ${p.label}`):'no printed page number read';
   return `${pdf} (${pr})`}
 function evHtml(ev){return ev.map(([i,s])=>{const p=D.passages[i];return `<div class="ev">${esc(p.text)}<br><small>${esc(docTitle(p.doc).title)} · ${esc(pageRef(p))} · passage ${esc(i)} · specificity ${esc(s)}</small></div>`}).join('')}
+function found(v){return v.ss&&v.ss.best.length&&v.ss.best[0].label!=='background_or_mention'}
+function hl(text,q){if(!q)return esc(text);const i=text.indexOf(q);return i<0?esc(text):esc(text.slice(0,i))+'<mark class="q">'+esc(q)+'</mark>'+esc(text.slice(i+q.length))}
+function ssHtml(v){if(!v.ss)return '';const s=v.ss;
+  const meta=`${s.n} candidate passages from embedding and keyword search, each graded twice by a model (blind)${s.unc?`; ${s.unc} uncertain because the two gradings differ`:''}`;
+  if(!s.best.length)return `<h4 style="margin:18px 0 4px">Second search</h4><p>No supporting passage found in the searches run.</p><p class="meta">${esc(meta)}</p>`;
+  return `<h4 style="margin:18px 0 4px">Second search</h4><p class="meta">${esc(meta)}. Best supporting passage${s.best.length>1?'s':''}:</p>`+s.best.map(b=>{const p=D.passages[b.p];return `<div class="ev"><span class="tag">${esc(LABEL[b.label])}</span><span class="note">found by ${esc(b.src.replace('+',' and '))} search</span><br>${hl(p.text,b.quote)}<br><small>${esc(docTitle(p.doc).title)} · ${esc(pageRef(p))} · passage ${esc(b.p)}</small></div>`}).join('')}
 function docTitle(id){for(const c of D.countries)for(const d of c.docs)if(d.id===id)return d;return {title:id}}
 function show(code,iid,btn){
   if(sel)sel.setAttribute('aria-pressed','false'); sel=btn; btn.setAttribute('aria-pressed','true');
@@ -185,12 +197,12 @@ function show(code,iid,btn){
   $('panel').innerHTML=`<p class="meta">${esc(c.name)} · ${esc(it.kind==='target'?'Target ('+it.letter+')':'Priority '+it.priority+', paragraph '+it.para+'('+it.letter+')')}</p>
   <h3>${esc(it.short)}</h3><p style="font-size:15px">${esc(it.text)}</p>
   <p><b>${RELNAME[v.rel]} attention</b>: rank ${Math.round(v.pct*65)+1} of 66 in this plan${v.pa!=null?` (e5-small rank ${Math.round(v.pa*65)+1}, bge-m3 rank ${Math.round(v.pb*65)+1}; ${v.agree?'both models agree on the level':'the models disagree on the level'})`:''} · evidence z ${esc(v.z)}</p>
-  ${(v.by_doc||[{doc:v.doc,z:v.z,ev:v.ev}]).map(r=>{const d=docTitle(r.doc);return `<p class="meta" style="margin-top:14px">Best-matching passages from <a href="${esc(d.url)}">${esc(d.title)}</a>${d.language&&d.language!=='en'?' (original language: '+esc(d.language)+')':''}${v.by_doc?' · evidence z '+esc(r.z)+(r.doc===v.doc?' (higher of the two plans, used for the rank)':''):''}</p>${evHtml(r.ev)}`}).join('')}`;
+  ${(v.by_doc||[{doc:v.doc,z:v.z,ev:v.ev}]).map(r=>{const d=docTitle(r.doc);return `<p class="meta" style="margin-top:14px">Best-matching passages from <a href="${esc(d.url)}">${esc(d.title)}</a>${d.language&&d.language!=='en'?' (original language: '+esc(d.language)+')':''}${v.by_doc?' · evidence z '+esc(r.z)+(r.doc===v.doc?' (higher of the two plans, used for the rank)':''):''}</p>${evHtml(r.ev)}`}).join('')}${ssHtml(v)}`;
   if(window.matchMedia('(max-width:1000px)').matches)$('panel').scrollIntoView({block:'nearest'});
 }
 function blind(){
   const ns=nat(), rows=D.items.map(it=>({it,v:ns.map(c=>({c:c.code,p:D.cells[c.code][it.id].pct}))})).map(r=>({...r,m:r.v.reduce((a,x)=>a+x.p,0)/r.v.length})).sort((a,b)=>a.m-b.m).slice(0,8);
-  $('blind').innerHTML=rows.map(r=>`<div class="strip"><div><b style="font-weight:500">${esc(r.it.short)}</b><div class="note">mean rank ${Math.round(r.m*65)+1} of 66 · both models low in ${ns.filter(c=>{const v=D.cells[c.code][r.it.id];return v.rel==='low'&&v.agree}).length} of ${ns.length} plans</div></div><div class="track">${r.v.map((x,i)=>`<span class="dot" style="left:${(x.p*100).toFixed(1)}%" title="${esc(x.c)}: rank ${Math.round(x.p*65)+1}"><b style="top:${i%2?18:-17}px">${esc(x.c)}</b></span>`).join('')}</div></div>`).join('');
+  $('blind').innerHTML=rows.map(r=>`<div class="strip"><div><b style="font-weight:500">${esc(r.it.short)}</b><div class="note">mean rank ${Math.round(r.m*65)+1} of 66 ${(()=>{const lows=ns.map(c=>D.cells[c.code][r.it.id]).filter(v=>v.ss);const f=lows.filter(found).length,m=lows.filter(v=>v.ss.best.length&&!found(v)).length,n=lows.filter(v=>!v.ss.best.length).length;return lows.length?` · low in ${lows.length} plans; second search found an objective or action in ${f}, only background in ${m}, nothing in ${n}`:''})()}</div></div><div class="track">${r.v.map((x,i)=>`<span class="dot" style="left:${(x.p*100).toFixed(1)}%" title="${esc(x.c)}: rank ${Math.round(x.p*65)+1}"><b style="top:${i%2?18:-17}px">${esc(x.c)}</b></span>`).join('')}</div></div>`).join('');
 }
 function profile(){
   const code=$('country').value, c=D.countries.find(x=>x.code===code), row=D.cells[code];
@@ -198,7 +210,7 @@ function profile(){
   if(!row){$('bars').innerHTML='';$('low').innerHTML='';return}
   $('bars').innerHTML=SECTIONS.map(([k,name])=>{const its=D.items.filter(i=>sec(i)===k),n=its.length,cnt={low:0,medium:0,high:0};its.forEach(i=>cnt[row[i.id].rel]++);
     return `<div class="row"><span>${esc(name.split(' · ')[0])}<br><span class="note">${cnt.low} of ${n} low</span></span><div class="stack" role="img" aria-label="${cnt.low} low, ${cnt.medium} medium, ${cnt.high} high">${['low','medium','high'].filter(x=>cnt[x]).map(x=>`<i style="width:${100*cnt[x]/n}%;background:${REL[x]}"></i>`).join('')}</div></div>`}).join('');
-  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.pct-b.v.pct).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">rank ${Math.round(v.pct*65)+1} of 66${v.agree?'':' · models disagree'}</span><br><span class="note">Closest passage (${esc(docTitle(D.passages[v.ev[0][0]].doc).title)}, ${esc(pageRef(D.passages[v.ev[0][0]]))}): ${esc(D.passages[v.ev[0][0]].text)}</span></li>`).join('');
+  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.pct-b.v.pct).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">rank ${Math.round(v.pct*65)+1} of 66${v.agree?'':' · models disagree'}</span><br>${v.ss?(v.ss.best.length?`<span class="tag">${esc(LABEL[v.ss.best[0].label])}</span><span class="note">“${esc(v.ss.best[0].quote)}” (${esc(pageRef(D.passages[v.ss.best[0].p]))})</span>`:'<span class="note">No supporting passage found in the searches run.</span>'):`<span class="note">Closest passage (${esc(pageRef(D.passages[v.ev[0][0]]))}): ${esc(D.passages[v.ev[0][0]].text)}</span>`}</li>`).join('');
 }
 }
 </script>

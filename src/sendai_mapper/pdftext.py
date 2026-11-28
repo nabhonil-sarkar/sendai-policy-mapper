@@ -10,6 +10,7 @@ import pymupdf
 _WS = re.compile(r"[ \t ]+")
 _HYPHEN_BREAK = re.compile(r"(\w)-\n(\w)")
 _PAGE_NUM = re.compile(r"^\s*(page\s*)?\d{1,4}\s*$", re.I)
+_PIPE_NUM = re.compile(r"^\s*(\|\s*\d{1,4}|\d{1,4}\s*\|)\s*$")   # "| 23" footers
 # Font-encoding debris: Thai PDFs exported with some fonts insert U+011E/U+011C
 # before SARA AM (e.g. "\u0e14\u011e\u0e33" for "\u0e14\u0e33"); private-use glyphs.
 _DEBRIS = re.compile("[\u011c\u011e\uf700-\uf8ff]")
@@ -39,14 +40,17 @@ def printed_page_labels(path: str | Path) -> list[str | None]:
 
     A page's label is a standalone number in its first or last four lines, kept
     only when a neighbouring page carries the adjacent number (n-1 before or n+1
-    after). This rejects stray numbers (years, table cells) and handles
+    after). Page labels embedded in the PDF are used instead when present. This rejects stray numbers (years, table cells) and handles
     numbering that restarts between sections.
     """
     with pymupdf.open(path) as doc:
+        if doc.get_page_labels():          # labels embedded in the PDF win
+            return [pg.get_label() or None for pg in doc]
         cands = []
         for pg in doc:
             lines = [l.strip() for l in pg.get_text("text").split("\n") if l.strip()]
-            nums = {int(re.sub(r"\D", "", l)) for l in lines[:4] + lines[-4:] if _PAGE_NUM.match(l)}
+            nums = {int(re.sub(r"\D", "", l)) for l in lines[:4] + lines[-4:]
+                    if _PAGE_NUM.match(l) or _PIPE_NUM.match(l)}
             cands.append(nums)
     out: list[str | None] = []
     for i, nums in enumerate(cands):

@@ -25,6 +25,42 @@ def _lv(p):
     return "high" if p >= 2 / 3 else "medium" if p >= 1 / 3 else "low"
 
 
+RANK = {"specified_action": 3, "stated_objective": 2, "background_or_mention": 1}
+
+
+def second_search(path=ROOT / "bench" / "second_search.csv"):
+    """Best agreed machine label per (country, item) from the second search."""
+    import csv
+    from collections import defaultdict
+    if not path.exists():
+        return {}
+    cells = defaultdict(list)
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        cells[(r["country"], r["item"])].append(r)
+    out = {}
+    for k, rs in cells.items():
+        pos = sorted((r for r in rs if r["machine_label"] in RANK),
+                     key=lambda r: (-RANK[r["machine_label"]], r["source"] == "keyword"))
+        out[k] = {"n": len(rs), "unc": sum(r["machine_label"] == "uncertain" for r in rs),
+                  "kw": sum("keyword" in r["source"] for r in rs),
+                  "best": [{"p": int(r["passage"]), "label": r["machine_label"], "quote": r["quote_A"],
+                            "src": r["source"]} for r in pos[:2]]}
+    return out
+
+
+def evaluation():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import io, contextlib, regrade
+    with contextlib.redirect_stdout(io.StringIO()):
+        m = regrade.systems()
+    import csv
+    rows = [r for r in csv.DictReader(open(ROOT / "bench" / "regraded_v2.csv", encoding="utf-8")) if r["kind"] == "benchmark"]
+    cal = [r for r in csv.DictReader(open(ROOT / "bench" / "regraded_v2.csv", encoding="utf-8")) if r["kind"] == "calibration"]
+    return {"systems": {k: dict(v) for k, v in m.items()},
+            "judgements": len(rows), "disagree": sum(r["disagreement"] == "True" for r in rows),
+            "calibration": len(cal), "calibration_pass": sum(r["calibration_pass"] == "A:True B:True" for r in cal)}
+
+
 def main(data=ROOT / "data", out=ROOT / "dashboard" / "data.json"):
     src = yaml.safe_load(open(ROOT / "sources.yaml", encoding="utf-8"))
     run = json.load(open(data / "scores.json"))
@@ -46,6 +82,7 @@ def main(data=ROOT / "data", out=ROOT / "dashboard" / "data.json"):
             "note": nd["note"] if nd else None,
         })
 
+    ss = second_search()
     cells, used = {}, set()
     for c in countries:
         if not c["docs"]:
@@ -76,13 +113,17 @@ def main(data=ROOT / "data", out=ROOT / "dashboard" / "data.json"):
             pct = r / (len(order) - 1)
             row[k].update(pct=round(pct, 3), rel=_lv(pct), agree=_lv(pa[k]) == _lv(pb[k]),
                           pa=round(pa[k], 2), pb=round(pb[k], 2))
+        for k in ids:
+            if (c["code"], k) in ss:
+                row[k]["ss"] = ss[(c["code"], k)]
+                used.update(b["p"] for b in ss[(c["code"], k)]["best"])
         cells[c["code"]] = row
 
     out.write_text(json.dumps({
         "meta": {"generated": date.today().isoformat(), "model": run["model"], "k": run["k"],
                  "model2": second["model"] if second else None,
                  "z_addressed": Z_ADDRESSED, "z_partial": Z_PARTIAL,
-                 "framework_url": src["framework"]["url"]},
+                 "framework_url": src["framework"]["url"], "eval": evaluation()},
         "priorities": {str(k): v for k, v in PRIORITIES.items()},
         "items": [{k: it[k] for k in ("id", "kind", "priority", "para", "letter", "short", "text")} for it in items],
         "countries": countries, "cells": cells,

@@ -2,8 +2,11 @@
 
 Embeds ASEAN national disaster risk reduction plans and maps their text onto the
 **Sendai Framework for Disaster Risk Reduction 2015–2030**: 7 global targets and 59
-national and local actions across its four priorities. A static dashboard shows, for each country,
-which Sendai items its plan gives the least attention to, and the passages behind each score.
+national and local actions across its four priorities. A static dashboard answers, for each
+plan and item, "which passages did the search find, and what kind of evidence are they?",
+with the page of every passage. Evaluation is machine-graded (two blind LLM runs with
+verified quotes); see the method notes. A low rank means the search found less, not that a
+plan neglects the item.
 
 * Dashboard: `dashboard/index.html` (reads `dashboard/data.json`). Serve the folder with
   `python -m http.server -d dashboard` and open http://localhost:8000.
@@ -32,7 +35,10 @@ python -m sendai_mapper.cli run --pdfs path/to/pdfs --backend bge-m3 --model mod
 # optional cross-encoder reranking of the top 20 passages (did not help on the benchmark):
 python -m sendai_mapper.cli run --pdfs path/to/pdfs --backend bge-m3 --model models/bge-m3 \
     --reranker models/bge-reranker-v2-m3 --rerank-n 20 --out data/bge-m3-reranker
-python scripts/benchmark.py score   # graded benchmark in bench/ (see docs/METHOD.md)
+python scripts/regrade.py tasks      # blind grading batches for the benchmark judgements
+python scripts/regrade.py merge RUN_A.jsonl RUN_B.jsonl && python scripts/regrade.py systems
+python scripts/second_search.py candidates   # second search for low-ranked items, then grade
+python scripts/second_search.py merge
 ```
 
 ## Layout
@@ -50,8 +56,12 @@ src/sendai_mapper/
 scripts/
   build_dashboard_data.py    data/ -> dashboard/data.json
   keyword_check.py           keyword-anchored retrieval check
-  benchmark.py               pooled, graded retrieval benchmark (P@1, P@3, nDCG@3)
-bench/                       benchmark pairs, pooled runs, grades
+  benchmark.py               v1 pooled benchmark (0-2 grades, superseded)
+  regrade.py                 v2 evidence-type labels, blind double grading, quote check
+  second_search.py           embedding + keyword second search for low-ranked items
+bench/                       benchmark pairs and runs; regraded_v2.csv, second_search.csv
+                             (machine labels, quotes, disagreement flag, blank human_label);
+                             raw/ holds the grader outputs
 data/                        pipeline outputs; validation_sample.csv for manual coding
 dashboard/                   static dashboard
 ```
