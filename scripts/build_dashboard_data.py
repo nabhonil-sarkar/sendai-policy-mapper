@@ -28,8 +28,26 @@ def _lv(p):
 RANK = {"specified_action": 3, "stated_objective": 2, "background_or_mention": 1}
 
 
+POS = {"background_or_mention": 1, "stated_objective": 2, "specified_action": 3}
+KW_LANGS = {"id": ["Indonesian", "English"], "th": ["Thai", "English"]}
+
+
+def kw_languages(doc_lang):
+    if doc_lang in KW_LANGS:
+        return KW_LANGS[doc_lang]
+    if doc_lang.startswith("lo"):
+        return ["English only (the plan is bilingual Lao and English; Lao text was not searched)"]
+    return ["English"]
+
+
 def second_search(path=ROOT / "bench" / "second_search.csv"):
-    """Best agreed machine label per (country, item) from the second search."""
+    """Evidence per (country, item) from the second search, using both grading runs.
+
+    A passage counts when both runs gave it a positive label. If they agree on the
+    label it is shown with that label; if both are positive but differ (for
+    example objective versus action) it is shown with both labels. Passages where
+    only one run found relevance are not shown. Original labels are not changed.
+    """
     import csv
     from collections import defaultdict
     if not path.exists():
@@ -39,12 +57,18 @@ def second_search(path=ROOT / "bench" / "second_search.csv"):
         cells[(r["country"], r["item"])].append(r)
     out = {}
     for k, rs in cells.items():
-        pos = sorted((r for r in rs if r["machine_label"] in RANK),
-                     key=lambda r: (-RANK[r["machine_label"]], r["source"] == "keyword"))
-        out[k] = {"n": len(rs), "unc": sum(r["machine_label"] == "uncertain" for r in rs),
+        both = [r for r in rs if r["label_A"] in POS and r["label_B"] in POS]
+        both.sort(key=lambda r: (-min(POS[r["label_A"]], POS[r["label_B"]]),
+                                 -max(POS[r["label_A"]], POS[r["label_B"]]),
+                                 r["label_A"] != r["label_B"], r["source"] == "keyword"))
+        out[k] = {"n": len(rs),
+                  "unc": sum(r["machine_label"] == "uncertain" for r in rs),
+                  "rel_split": sum((r["label_A"] in POS) != (r["label_B"] in POS) for r in rs),
                   "kw": sum("keyword" in r["source"] for r in rs),
-                  "best": [{"p": int(r["passage"]), "label": r["machine_label"], "quote": r["quote_A"],
-                            "src": r["source"]} for r in pos[:2]]}
+                  "docs": sorted({r["doc"] for r in rs}),
+                  "best": [{"p": int(r["passage"]), "labels": sorted({r["label_A"], r["label_B"]}, key=lambda l: -POS[l]),
+                            "quote": r["quote_A"] if r["quote_A"] else r["quote_B"], "src": r["source"]}
+                           for r in both[:2]]}
     return out
 
 
@@ -115,7 +139,7 @@ def main(data=ROOT / "data", out=ROOT / "dashboard" / "data.json"):
                           pa=round(pa[k], 2), pb=round(pb[k], 2))
         for k in ids:
             if (c["code"], k) in ss:
-                row[k]["ss"] = ss[(c["code"], k)]
+                row[k]["ss"] = ss[(c["code"], k)] | {"langs": {d["id"]: kw_languages(d["language"]) for d in c["docs"]}}
                 used.update(b["p"] for b in ss[(c["code"], k)]["best"])
         cells[c["code"]] = row
 

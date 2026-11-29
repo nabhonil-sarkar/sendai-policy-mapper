@@ -1,0 +1,8 @@
+{
+ "keywords_sha256": "751d6b907e795b9c8a45fde5d321e4db05aa8a85cd5fbfff846cff0eae0a6579",
+ "instructions_sha256": "0a37f220ecf92782e3f041005c22c40974881b499f6760226448ea21f8dd0959",
+ "grader_version": "v2-evidence-type-2026-11-28",
+ "per_band_per_plan": 6,
+ "seed": 20261129,
+ "candidate_limit": "3 embedding (RRF of e5-small, bge-m3) + 3 keyword"
+}

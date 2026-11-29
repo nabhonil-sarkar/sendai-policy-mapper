@@ -127,6 +127,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 </main>
 
 <script>
+var PR={background_or_mention:1,stated_objective:2,specified_action:3};
 var LABEL={specified_action:'Specified action',stated_objective:'Stated objective',background_or_mention:'Background or mention'};
 
 {
@@ -162,7 +163,7 @@ function init(){
 function setLens(l){lens=l;$('lens-rel').setAttribute('aria-pressed',l==='rel');$('lens-z').setAttribute('aria-pressed',l==='z');legend();
   for(const b of document.querySelectorAll('.cell[data-c]')){const c=D.cells[b.dataset.c][b.dataset.i];b.style.background=cellColor(c);b.style.opacity=cellOp(c)}}
 function legend(){$('legend').innerHTML=lens==='rel'
-  ?['low','medium','high'].map(k=>`<span><i class="sw" style="background:${REL[k]}"></i>${RELNAME[k]} attention within the plan</span>`).join('')+'<span><i class="sw" style="background:var(--lo);opacity:.42"></i>Faded: the two models disagree</span><span><i class="sw" style="background:var(--lo);display:inline-grid;place-items:center"><b style="width:6px;height:6px;border-radius:50%;background:var(--ink)"></b></i>Low, but the second search found a stated objective or action</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 5px)"></i>No plan</span>'
+  ?['low','medium','high'].map(k=>`<span><i class="sw" style="background:${REL[k]}"></i>${RELNAME[k]} attention within the plan</span>`).join('')+'<span><i class="sw" style="background:var(--lo);opacity:.42"></i>Faded: the two models disagree</span><span><i class="sw" style="background:var(--lo);display:inline-grid;place-items:center"><b style="width:6px;height:6px;border-radius:50%;background:var(--ink)"></b></i>Low, but both grading runs found a stated objective or action in the second search</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 5px)"></i>No plan</span>'
   :`<span><i class="sw" style="background:${zcolor(-1)}"></i>z ≤ −1</span><span><i class="sw" style="background:${zcolor(2.5)}"></i>z 2.5</span><span><i class="sw" style="background:${zcolor(6)}"></i>z ≥ 6, specific evidence</span>`}
 
 function drawMatrix(){
@@ -184,12 +185,15 @@ function pageRef(p){const pdf=p.page_end>p.page?`PDF pp. ${p.page}–${p.page_en
   const pr=p.label?(p.label_end&&p.label_end!==p.label?`printed pp. ${p.label}–${p.label_end}`:`printed p. ${p.label}`):'no printed page number read';
   return `${pdf} (${pr})`}
 function evHtml(ev){return ev.map(([i,s])=>{const p=D.passages[i];return `<div class="ev">${esc(p.text)}<br><small>${esc(docTitle(p.doc).title)} · ${esc(pageRef(p))} · passage ${esc(i)} · specificity ${esc(s)}</small></div>`}).join('')}
-function found(v){return v.ss&&v.ss.best.length&&v.ss.best[0].label!=='background_or_mention'}
+function found(v){return v.ss&&v.ss.best.length&&Math.min(...v.ss.best[0].labels.map(l=>PR[l]))>=2}
+function labTag(b){return b.labels.length===1?`<span class="tag">${esc(LABEL[b.labels[0]])}</span>`:`<span class="tag">${esc(LABEL[b.labels[0]])} / ${esc(LABEL[b.labels[1]].toLowerCase())}</span>`}
+function labNote(b){return b.labels.length===1?'Both runs gave this label.':`Both runs found relevant evidence. They differed on ${LABEL[b.labels[1]].toLowerCase()} versus ${LABEL[b.labels[0]].toLowerCase()}.`}
 function hl(text,q){if(!q)return esc(text);const i=text.indexOf(q);return i<0?esc(text):esc(text.slice(0,i))+'<mark class="q">'+esc(q)+'</mark>'+esc(text.slice(i+q.length))}
+function langNote(s){return Object.entries(s.langs).map(([d,l])=>`${docTitle(d).title}: ${l.join(', ')}`).join('; ')}
 function ssHtml(v){if(!v.ss)return '';const s=v.ss;
-  const meta=`${s.n} candidate passages from embedding and keyword search, each graded twice by a model (blind)${s.unc?`; ${s.unc} uncertain because the two gradings differ`:''}`;
-  if(!s.best.length)return `<h4 style="margin:18px 0 4px">Second search</h4><p>No supporting passage found in the searches run.</p><p class="meta">${esc(meta)}</p>`;
-  return `<h4 style="margin:18px 0 4px">Second search</h4><p class="meta">${esc(meta)}. Best supporting passage${s.best.length>1?'s':''}:</p>`+s.best.map(b=>{const p=D.passages[b.p];return `<div class="ev"><span class="tag">${esc(LABEL[b.label])}</span><span class="note">found by ${esc(b.src.replace('+',' and '))} search</span><br>${hl(p.text,b.quote)}<br><small>${esc(docTitle(p.doc).title)} · ${esc(pageRef(p))} · passage ${esc(b.p)}</small></div>`}).join('')}
+  const meta=`${s.n} candidate passages (top 3 by embedding, top 3 by keyword${s.kw?'':', but the keyword search found no match'}), each graded twice, blind${s.rel_split?`; on ${s.rel_split} the runs disagreed about relevance`:''}. Keyword languages: ${langNote(s)}.`;
+  if(!s.best.length)return `<h4 style="margin:18px 0 4px">Second search</h4><p>No supporting passage found in the searches run.${s.kw?'':' <b>No keyword match.</b>'}</p><p class="meta">${esc(meta)}</p>`;
+  return `<h4 style="margin:18px 0 4px">Second search</h4><p class="meta">${esc(meta)}</p>`+s.best.map(b=>{const p=D.passages[b.p];return `<div class="ev">${labTag(b)}<span class="note">${esc(labNote(b))} Found by ${esc(b.src.replace('+',' and '))} search.</span><br>${hl(p.text,b.quote)}<br><small>${esc(docTitle(p.doc).title)} · ${esc(pageRef(p))} · passage ${esc(b.p)}</small></div>`}).join('')}
 function docTitle(id){for(const c of D.countries)for(const d of c.docs)if(d.id===id)return d;return {title:id}}
 function show(code,iid,btn){
   if(sel)sel.setAttribute('aria-pressed','false'); sel=btn; btn.setAttribute('aria-pressed','true');
@@ -202,7 +206,7 @@ function show(code,iid,btn){
 }
 function blind(){
   const ns=nat(), rows=D.items.map(it=>({it,v:ns.map(c=>({c:c.code,p:D.cells[c.code][it.id].pct}))})).map(r=>({...r,m:r.v.reduce((a,x)=>a+x.p,0)/r.v.length})).sort((a,b)=>a.m-b.m).slice(0,8);
-  $('blind').innerHTML=rows.map(r=>`<div class="strip"><div><b style="font-weight:500">${esc(r.it.short)}</b><div class="note">mean rank ${Math.round(r.m*65)+1} of 66 ${(()=>{const lows=ns.map(c=>D.cells[c.code][r.it.id]).filter(v=>v.ss);const f=lows.filter(found).length,m=lows.filter(v=>v.ss.best.length&&!found(v)).length,n=lows.filter(v=>!v.ss.best.length).length;return lows.length?` · low in ${lows.length} plans; second search found an objective or action in ${f}, only background in ${m}, nothing in ${n}`:''})()}</div></div><div class="track">${r.v.map((x,i)=>`<span class="dot" style="left:${(x.p*100).toFixed(1)}%" title="${esc(x.c)}: rank ${Math.round(x.p*65)+1}"><b style="top:${i%2?18:-17}px">${esc(x.c)}</b></span>`).join('')}</div></div>`).join('');
+  $('blind').innerHTML=rows.map(r=>`<div class="strip"><div><b style="font-weight:500">${esc(r.it.short)}</b><div class="note">mean rank ${Math.round(r.m*65)+1} of 66 ${(()=>{const lows=ns.map(c=>D.cells[c.code][r.it.id]).filter(v=>v.ss);const f=lows.filter(found).length,m=lows.filter(v=>v.ss.best.length&&!found(v)).length,n=lows.filter(v=>!v.ss.best.length).length;return lows.length?` · low in ${lows.length} plans; second search: both runs found an objective or action in ${f}, other relevant text in ${m}, nothing in ${n}`:''})()}</div></div><div class="track">${r.v.map((x,i)=>`<span class="dot" style="left:${(x.p*100).toFixed(1)}%" title="${esc(x.c)}: rank ${Math.round(x.p*65)+1}"><b style="top:${i%2?18:-17}px">${esc(x.c)}</b></span>`).join('')}</div></div>`).join('');
 }
 function profile(){
   const code=$('country').value, c=D.countries.find(x=>x.code===code), row=D.cells[code];
@@ -210,7 +214,7 @@ function profile(){
   if(!row){$('bars').innerHTML='';$('low').innerHTML='';return}
   $('bars').innerHTML=SECTIONS.map(([k,name])=>{const its=D.items.filter(i=>sec(i)===k),n=its.length,cnt={low:0,medium:0,high:0};its.forEach(i=>cnt[row[i.id].rel]++);
     return `<div class="row"><span>${esc(name.split(' · ')[0])}<br><span class="note">${cnt.low} of ${n} low</span></span><div class="stack" role="img" aria-label="${cnt.low} low, ${cnt.medium} medium, ${cnt.high} high">${['low','medium','high'].filter(x=>cnt[x]).map(x=>`<i style="width:${100*cnt[x]/n}%;background:${REL[x]}"></i>`).join('')}</div></div>`}).join('');
-  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.pct-b.v.pct).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">rank ${Math.round(v.pct*65)+1} of 66${v.agree?'':' · models disagree'}</span><br>${v.ss?(v.ss.best.length?`<span class="tag">${esc(LABEL[v.ss.best[0].label])}</span><span class="note">“${esc(v.ss.best[0].quote)}” (${esc(pageRef(D.passages[v.ss.best[0].p]))})</span>`:'<span class="note">No supporting passage found in the searches run.</span>'):`<span class="note">Closest passage (${esc(pageRef(D.passages[v.ev[0][0]]))}): ${esc(D.passages[v.ev[0][0]].text)}</span>`}</li>`).join('');
+  $('low').innerHTML=D.items.map(it=>({it,v:row[it.id]})).sort((a,b)=>a.v.pct-b.v.pct).slice(0,8).map(({it,v})=>`<li><b style="font-weight:500">${esc(it.short)}</b> <span class="note">rank ${Math.round(v.pct*65)+1} of 66${v.agree?'':' · models disagree'}</span><br>${v.ss?(v.ss.best.length?`${labTag(v.ss.best[0])}<span class="note">“${esc(v.ss.best[0].quote)}” (${esc(pageRef(D.passages[v.ss.best[0].p]))})</span>`:`<span class="note">No supporting passage found in the searches run.${v.ss.kw?'':' No keyword match.'}</span>`):`<span class="note">Closest passage (${esc(pageRef(D.passages[v.ev[0][0]]))}): ${esc(D.passages[v.ev[0][0]].text)}</span>`}</li>`).join('');
 }
 }
 </script>

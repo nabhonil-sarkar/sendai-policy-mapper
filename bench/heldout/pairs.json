@@ -1,0 +1,1136 @@
+[
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P1-24e",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P3-30q",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P3-30e",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P1-24l",
+"band": "low",
+"kw_hits": 1
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P1-24f",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P3-30p",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P2-27j",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P1-24m",
+"band": "medium",
+"kw_hits": 2
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P2-27d",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P1-24a",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P1-24c",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P4-33e",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P2-27c",
+"band": "high",
+"kw_hits": 1
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P1-24n",
+"band": "high",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P3-30b",
+"band": "high",
+"kw_hits": 2
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P3-30m",
+"band": "high",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P4-33c",
+"band": "high",
+"kw_hits": 1
+},
+{
+"country": "IDN",
+"doc": "IDN_RIPB",
+"item": "P4-33f",
+"band": "high",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P1-24h",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P4-33o",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P3-30q",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P1-24e",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P1-24f",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P2-27h",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "T-b",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P4-33e",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P1-24a",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P2-27i",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P4-33g",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P3-30h",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P1-24n",
+"band": "high",
+"kw_hits": 0
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P1-24k",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P4-33b",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "T-c",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P3-30b",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "IDN",
+"doc": "IDN_RENAS",
+"item": "P3-30j",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P3-30q",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P2-27i",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P4-33d",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P1-24b",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P1-24j",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P1-24c",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P3-30p",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P4-33k",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P4-33g",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P2-27h",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P1-24d",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P1-24a",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P4-33j",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P3-30a",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P4-33c",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P3-30n",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P2-27b",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "LAO",
+"doc": "LAO_NSDRR",
+"item": "P4-33a",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P4-33e",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P3-30f",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P4-33p",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P4-33o",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P3-30p",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P1-24a",
+"band": "low",
+"kw_hits": 1
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P1-24c",
+"band": "medium",
+"kw_hits": 2
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P2-27d",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P2-27f",
+"band": "medium",
+"kw_hits": 1
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P1-24k",
+"band": "medium",
+"kw_hits": 2
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P1-24o",
+"band": "medium",
+"kw_hits": 1
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P1-24b",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "T-d",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P4-33h",
+"band": "high",
+"kw_hits": 2
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P3-30n",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P4-33j",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P2-27g",
+"band": "high",
+"kw_hits": 2
+},
+{
+"country": "MYS",
+"doc": "MYS_NDRRP",
+"item": "P3-30a",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P2-27j",
+"band": "low",
+"kw_hits": 2
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P4-33g",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P2-27k",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P4-33o",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P2-27h",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P3-30k",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P1-24i",
+"band": "medium",
+"kw_hits": 1
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P4-33c",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P3-30e",
+"band": "medium",
+"kw_hits": 2
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P2-27e",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P1-24a",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P4-33e",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P2-27b",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P3-30m",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P2-27f",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "T-d",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "P1-24g",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "MMR",
+"doc": "MMR_MAPDRR",
+"item": "T-e",
+"band": "high",
+"kw_hits": 0
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P3-30q",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P2-27j",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P4-33i",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P4-33l",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P1-24j",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P1-24h",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P1-24b",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P3-30o",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P4-33g",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P3-30e",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P2-27h",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P4-33e",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P3-30n",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P2-27g",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P3-30a",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "T-g",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P4-33h",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "PHL",
+"doc": "PHL_NDRRMP",
+"item": "P3-30j",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "T-e",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P1-24o",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P1-24m",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P2-27j",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P3-30j",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "T-d",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P4-33i",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P4-33m",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P4-33f",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P3-30a",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P3-30b",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "T-a",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P1-24d",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P2-27g",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P4-33b",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P2-27h",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P4-33e",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "THA",
+"doc": "THA_NDPMP",
+"item": "P4-33j",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P4-33k",
+"band": "low",
+"kw_hits": 1
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P3-30l",
+"band": "low",
+"kw_hits": 1
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P3-30j",
+"band": "low",
+"kw_hits": 1
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P3-30k",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P4-33i",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P4-33g",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "T-c",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P2-27i",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P4-33c",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P2-27j",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P3-30e",
+"band": "medium",
+"kw_hits": 0
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P3-30n",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "T-e",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P2-27d",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P1-24b",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P1-24l",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P4-33h",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "VNM",
+"doc": "VNM_NDMP",
+"item": "P4-33a",
+"band": "high",
+"kw_hits": 1
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P1-24m",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P4-33p",
+"band": "low",
+"kw_hits": 2
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P4-33d",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P3-30h",
+"band": "low",
+"kw_hits": 0
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P4-33n",
+"band": "low",
+"kw_hits": 1
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P1-24f",
+"band": "low",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P1-24o",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P4-33m",
+"band": "medium",
+"kw_hits": 2
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P3-30b",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P1-24j",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P2-27j",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P4-33g",
+"band": "medium",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "T-f",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P4-33k",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "T-g",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "T-a",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P4-33j",
+"band": "high",
+"kw_hits": 3
+},
+{
+"country": "ASEAN",
+"doc": "ASEAN_AADMER",
+"item": "P3-30c",
+"band": "high",
+"kw_hits": 3
+}
+]
