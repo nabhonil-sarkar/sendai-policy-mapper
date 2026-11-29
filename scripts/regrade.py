@@ -191,10 +191,12 @@ def systems():
             m["rel_any3"] += any(l in REL for l in labs)
             m["act_any3"] += any(l == "specified_action" for l in labs)
             m["unc@1"] += labs[0] == "uncertain"
+            r1 = rows[f"{pair}|{top[0]}"]
+            m["bothrel@1"] += r1["label_A"] in REL and r1["label_B"] in REL
             m["unc3"] += sum(l == "uncertain" for l in labs)
             m["j3"] += len(labs)
         out[sysname] = m
-        print(f"{sysname:18s} n={m['n']}  relevant@1 {m['rel@1']}/{m['n']}  action@1 {m['act@1']}/{m['n']}  "
+        print(f"{sysname:18s} n={m['n']}  relevant by both runs@1 {m['bothrel@1']}/{m['n']}  same positive label@1 {m['rel@1']}/{m['n']}  action@1 {m['act@1']}/{m['n']}  "
               f"relevant in top3 {m['rel_any3']}/{m['n']}  action in top3 {m['act_any3']}/{m['n']}  "
               f"uncertain@1 {m['unc@1']}  uncertain in top3 {m['unc3']}/{m['j3']}")
     return out

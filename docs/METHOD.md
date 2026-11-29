@@ -95,12 +95,16 @@ parsed but not scored. Each item has a short label written by hand (`framework.S
     the old grades. Topical relevance and specified-action retrieval are reported
     separately (first result, 32 pairs):
 
-  | System | Relevant (mention, objective or action) | Specified action | Uncertain |
+  | System | Relevant by both runs | Same positive label in both runs | Specified action in both runs |
   |---|---|---|---|
-  | e5-small | 14 / 32 | 7 / 32 | 5 |
-  | bge-m3 | 15 / 32 | 6 / 32 | 4 |
-  | bge-m3 + reranker | 12 / 32 | 5 / 32 | 5 |
-  | e5-small + bge-m3 (RRF) | 15 / 32 | 9 / 32 | 4 |
+  | e5-small | 16 / 32 | 14 / 32 | 7 / 32 |
+  | bge-m3 | 17 / 32 | 15 / 32 | 6 / 32 |
+  | bge-m3 + reranker | 16 / 32 | 12 / 32 | 5 / 32 |
+  | e5-small + bge-m3 (RRF) | 19 / 32 | 15 / 32 | 9 / 32 |
+
+  Disagreement is kept in two kinds: the runs disagree about *whether* a passage is relevant,
+  or both call it relevant and differ on the *type* (for example objective versus action).
+  The original labels are unchanged; these measures are derived from them.
 
   The old 0–2 grades had counted e5's first result as relevant in 24 of 32 pairs; 11 of 32
   had the old action-or-commitment grade. Much of that difference is passages about a
@@ -118,7 +122,34 @@ parsed but not scored. Each item has a short label written by hand (`framework.S
   action in 56, a stated objective in 24 and background only in 46. In 50 cells,
   14 of them with only uncertain candidates, no supporting passage was found in the searches run. The dashboard
   shows the best supporting passage with its page, label and quote, or says "No supporting
-  passage found in the searches run."
+  passage found in the searches run." A passage both runs judged relevant is shown even when
+  they chose different positive labels ("Both runs found relevant evidence. They differed on
+  stated objective versus specified action."). This corrected three cells that had wrongly said
+  no support was found (Thailand P2-27j, Myanmar P1-24f, Philippines P3-30q), leaving 47. In
+  29 of those 47 the keyword search returned no match at all; the dashboard says so and lists
+  the keyword languages searched (the bilingual Lao plan: English only).
+* **Held-out rank-band test** (`scripts/heldout.py`, `bench/heldout/`). Does a lower
+  within-plan rank predict a lower chance of finding a documented objective or action?
+  Keywords, grading instructions and candidate limit were frozen (hashes in
+  `bench/heldout/freeze.json`, committed before grading). 6 plan–item pairs per band per plan
+  (9 plans, 162 pairs) were drawn at random, excluding benchmark and calibration pairs.
+  Every low-band pair had already been through the second search with the same frozen
+  procedure, so the low band reuses those two runs; the 537 new medium- and high-band
+  candidates were graded the same way (two blind runs, all quotes verified). Primary measure:
+  the share of pairs where both runs label at least one candidate as a stated objective or
+  specified action.
+
+  | Band | All plans | National plans | ASEAN AADMER |
+  |---|---|---|---|
+  | Low | 24 / 54 (44%, 95% CI 32–58%) | 24 / 48 | 0 / 6 |
+  | Medium | 37 / 54 (69%, 55–79%) | 32 / 48 | 5 / 6 |
+  | High | 48 / 54 (89%, 78–95%) | 43 / 48 | 5 / 6 |
+
+  High minus low is 44 points (plan-cluster bootstrap 95% interval 22–65). The share rises
+  clearly with rank, so the rank is kept as a navigation aid and the difference is shown on the
+  dashboard. It is not a verdict: almost half of low-ranked items still have a documented
+  objective or action. Caveat: the low band's grades come from an earlier grading session than
+  the medium and high bands', with the same frozen instructions and model.
 * **Graded retrieval benchmark, v1 (superseded)** (`scripts/benchmark.py`, `bench/labels.csv`). 32 (plan, item)
   pairs: 24 in six English documents, 4 in the Indonesian Renas PB and 4 in the Thai plan.
   The top 3 passages of every system were pooled and each graded 0 (not about the item),

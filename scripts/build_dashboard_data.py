@@ -72,6 +72,20 @@ def second_search(path=ROOT / "bench" / "second_search.csv"):
     return out
 
 
+def heldout():
+    """Held-out rank-band test (scripts/heldout.py): pairs per band and pairs where
+    both grading runs found a stated objective or specified action."""
+    if not (ROOT / "bench" / "heldout" / "heldout.csv").exists():
+        return None
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import heldout as H
+    res = H.summarise()
+    return {scope: {b: {"n": res[(b, scope)]["pairs"], "oa": res[(b, scope)]["oa_both"],
+                        "action": res[(b, scope)]["action_both"], "rel": res[(b, scope)]["relevant_both"],
+                        "no_kw": res[(b, scope)]["no_kw"]} for b in ("low", "medium", "high")}
+            for scope in ("all", "national", "regional")}
+
+
 def evaluation():
     sys.path.insert(0, str(ROOT / "scripts"))
     import io, contextlib, regrade
@@ -147,7 +161,7 @@ def main(data=ROOT / "data", out=ROOT / "dashboard" / "data.json"):
         "meta": {"generated": date.today().isoformat(), "model": run["model"], "k": run["k"],
                  "model2": second["model"] if second else None,
                  "z_addressed": Z_ADDRESSED, "z_partial": Z_PARTIAL,
-                 "framework_url": src["framework"]["url"], "eval": evaluation()},
+                 "framework_url": src["framework"]["url"], "eval": evaluation(), "heldout": heldout()},
         "priorities": {str(k): v for k, v in PRIORITIES.items()},
         "items": [{k: it[k] for k in ("id", "kind", "priority", "para", "letter", "short", "text")} for it in items],
         "countries": countries, "cells": cells,
